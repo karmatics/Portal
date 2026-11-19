@@ -87,7 +87,8 @@ class PortalContentExtractor {
             { id: 'architecture', label: '9. Headless Kernel & Architecture', file: 'CadPlan/js/CadArchitectureDecisionsContent.js', kind: 'doc-content', cls: 'CadArchitectureDecisionsContent' },
             { id: 'cadcraft', label: '10. ArtCraft CADCraft Integration', file: 'CadPlan/js/CadCraftIntegrationContent.js', kind: 'doc-content', cls: 'CadCraftIntegrationContent' },
             { id: 'itwin', label: '11. iTwin Parity & SmartLine', file: 'CadPlan/js/CadITwinParityContent.js', kind: 'doc-content', cls: 'CadITwinParityContent' },
-            { id: 'interview', label: '12. Inventor Vision & Roadmap', file: 'CadPlan/js/CadVisionInterviewContent.js', kind: 'doc-content', cls: 'CadVisionInterviewContent' }
+            { id: 'interview', label: '12. Inventor Vision & Roadmap', file: 'CadPlan/js/CadVisionInterviewContent.js', kind: 'doc-content', cls: 'CadVisionInterviewContent' },
+            { id: 'lego', label: '13. Modular Lego Architecture & File Map', file: 'CadPlan/js/CadLegoArchitectureContent.js', kind: 'doc-content', cls: 'CadLegoArchitectureContent' }
           ]
         },
         {
@@ -172,7 +173,7 @@ class PortalContentExtractor {
           icon: '🌐',
           accent: '#38bdf8',
           sections: [
-            { id: 'all_chapters', label: 'Portal Integrated Chapters (1–10)', file: 'Portal/js/PortalDocContent.js', kind: 'portal-doc', cls: 'PortalDocContent' }
+            { id: 'all_chapters', label: 'Portal Integrated Chapters (1–12)', file: 'Portal/js/PortalDocContent.js', kind: 'portal-doc', cls: 'PortalDocContent' }
           ]
         }
       ];

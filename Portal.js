@@ -81,44 +81,63 @@ class Portal {
   }
 
   _renderFrontPageMode() {
-        this._teardownDocumentReader();
-        document.body.classList.remove('theme-dark', 'theme-blueprint', 'theme-phosphor');
-        this.rootElement.innerHTML = '';
+      this._teardownDocumentReader();
+      document.body.classList.remove('theme-dark', 'theme-blueprint', 'theme-phosphor');
+      if (typeof PortalThemeStudio !== 'undefined') {
+        PortalThemeStudio.applySavedTheme();
+      }
+      this.rootElement.innerHTML = '';
 
-        const shell = makeElement('div', { className: 'pt-root' });
-        shell.appendChild(this._buildTopBar());
+      const shell = makeElement('div', { className: 'pt-root' });
+      shell.appendChild(this._buildTopBar());
 
-        const container = makeElement('main', { className: 'pt-container' });
-        container.appendChild(this._buildHeroSection());
-        container.appendChild(this._buildEcosystemStrip());
-        container.appendChild(this._buildQuickDoors());
-        container.appendChild(this._buildChapterDirectory());
-        container.appendChild(this._buildKeysBanner());
-        container.appendChild(this._buildToolbar());
+      const container = makeElement('main', { className: 'pt-container' });
+      container.appendChild(this._buildHeroSection());
+      container.appendChild(this._buildEcosystemStrip());
+      if (typeof PortalDoorways !== 'undefined') {
+        container.appendChild(PortalDoorways.renderSection(this));
+      }
+      if (typeof PortalAppArcade !== 'undefined') {
+        container.appendChild(PortalAppArcade.renderSection(this));
+      }
+      container.appendChild(this._buildQuickDoors());
+      container.appendChild(this._buildContactAndStellaBanner());
+      container.appendChild(this._buildChapterDirectory());
+      container.appendChild(this._buildKeysBanner());
+      if (typeof PortalPresenterMode !== 'undefined') {
+        container.appendChild(PortalPresenterMode.renderCloneSection(this));
+      }
+      container.appendChild(this._buildToolbar());
 
-        const grid = makeElement('div', { className: 'pt-grid', id: 'pt-pillars-grid' });
-        this._populateGrid(grid);
-        container.appendChild(grid);
+      const grid = makeElement('div', { className: 'pt-grid', id: 'pt-pillars-grid' });
+      this._populateGrid(grid);
+      container.appendChild(grid);
 
-        shell.appendChild(container);
-        this.rootElement.appendChild(shell);
+      shell.appendChild(container);
+      this.rootElement.appendChild(shell);
 
-        if (typeof CadPlanAardvark !== 'undefined' && !this.aardvark) {
-          this.aardvark = new CadPlanAardvark({
-            container: this.rootElement,
-            dossierId: 'Portal',
-            documentReader: null
-          });
-          this.aardvark.init();
-          const origOpen = this.aardvark._openNoteOnSelected.bind(this.aardvark);
-          this.aardvark._openNoteOnSelected = (tab) => {
-            return origOpen(tab || this.aardvark._preferredTab || 'note');
-          };
-        }
+      if (typeof UniversalCommentsOverlay !== 'undefined') {
+        UniversalCommentsOverlay.attach(shell, { dossierId: 'Portal', pageId: 'frontpage' });
+      }
 
-        if (!this._frontCommentsSyncBound) {
-          this._frontCommentsSyncBound = true;
-          window.addEventListener('portal-comments-updated', () => {
+      if (typeof CadPlanAardvark !== 'undefined' && !this.aardvark) {
+        this.aardvark = new CadPlanAardvark({
+          container: this.rootElement,
+          dossierId: 'Portal',
+          documentReader: null
+        });
+        this.aardvark.init();
+        const origOpen = this.aardvark._openNoteOnSelected.bind(this.aardvark);
+        this.aardvark._openNoteOnSelected = (tab) => {
+          return origOpen(tab || this.aardvark._preferredTab || 'note');
+        };
+      }
+
+      if (typeof MockServerAPI !== 'undefined' && typeof MockServerAPI.getSharedInstance === 'function') {
+        MockServerAPI.getSharedInstance();
+        if (!this._mockCommentsSubBound && typeof MockServerAPI.subscribe === 'function') {
+          this._mockCommentsSubBound = true;
+          MockServerAPI.subscribe(() => {
             if (this.mode === 'frontpage') {
               const gridEl = document.getElementById('pt-pillars-grid');
               if (gridEl) this._populateGrid(gridEl);
@@ -127,8 +146,30 @@ class Portal {
         }
       }
 
+      if (!this._frontCommentsSyncBound) {
+        this._frontCommentsSyncBound = true;
+        window.addEventListener('portal-comments-updated', () => {
+          if (this.mode === 'frontpage') {
+            const gridEl = document.getElementById('pt-pillars-grid');
+            if (gridEl) this._populateGrid(gridEl);
+          }
+        });
+        window.addEventListener('portal-cart-updated', () => {
+          if (this.mode === 'frontpage') {
+            const cartBtn = document.getElementById('pt-topbar-cart-btn');
+            if (cartBtn && typeof PortalPromptCart !== 'undefined') {
+              const s = PortalPromptCart.getTotalSummary();
+              cartBtn.textContent = `🛒 Cart (${s.count} • ~${Math.round(s.tokens / 100) / 10}k)`;
+            }
+            const gridEl = document.getElementById('pt-pillars-grid');
+            if (gridEl) this._populateGrid(gridEl);
+          }
+        });
+      }
+    }
   _buildTopBar() {
         const isUnlocked = typeof SensitiveContextGate !== 'undefined' && SensitiveContextGate.isUnlocked();
+        const cartSum = typeof PortalPromptCart !== 'undefined' ? PortalPromptCart.getTotalSummary() : { count: 0, tokens: 0 };
 
         const btnMap = makeElement('button', {
           className: 'pt-btn pt-btn-cyan',
@@ -137,44 +178,58 @@ class Portal {
               PortalConstellationStage.openExpandedStage(this, { originEl: document.getElementById('pt-hero-constellation-box') });
             }
           }
-        }, '🕸️ Spatial Map');
-        this._bindGlowTip(btnMap, 'Expand the interactive SVG map to view full contents, live split previews & tethered comments');
+        }, '🕸️ Map');
+
+        const btnCart = makeElement('button', {
+          id: 'pt-topbar-cart-btn',
+          className: 'pt-btn pt-btn-amber',
+          onclick: () => {
+            if (typeof PortalPromptCart !== 'undefined') PortalPromptCart.openModal(this);
+          }
+        }, `🛒 Cart (${cartSum.count} • ~${Math.round(cartSum.tokens / 100) / 10}k)`);
+
+        const btnTheme = makeElement('button', {
+          className: 'pt-btn',
+          onclick: (e) => {
+            if (typeof PortalThemeStudio !== 'undefined') PortalThemeStudio.openPopover(this, e.currentTarget);
+          }
+        }, '🎨 Theme');
+
+        const btnPresent = makeElement('button', {
+          className: 'pt-btn pt-btn-purple',
+          onclick: () => {
+            if (typeof PortalPresenterMode !== 'undefined') PortalPresenterMode.toggle(this);
+          }
+        }, '🎬 Present');
 
         const btnDemo = makeElement('button', {
-          className: 'pt-btn pt-btn-purple',
+          className: 'pt-btn',
           onclick: () => {
             if (typeof PortalConstellationStage !== 'undefined') {
               PortalConstellationStage.runDemo30s(this, document.getElementById('pt-hero-constellation-box'));
             }
           }
-        }, '▶ 30s Demo');
-        this._bindGlowTip(btnDemo, 'Play a 30-second animated tour of the expanding map, live document viewer & commenting');
+        }, '▶ 30s');
 
         const btnCommentAny = makeElement('button', {
           className: 'pt-btn pt-btn-emerald',
           onclick: () => this.startCommentOnAnythingMode()
-        }, '💬 Comment on Anything');
-        this._bindGlowTip(btnCommentAny, 'Click any card, paragraph, or element on this page to leave a comment or directive');
+        }, '💬 Comment');
 
-        const btnTour = makeElement('button', {
+        const btnContact = makeElement('button', {
           className: 'pt-btn',
-          onclick: () => PortalModals.openGuidedTourDialog(this)
-        }, '✨ Tour');
+          onclick: () => PortalModals.openContactDialog(this)
+        }, '✉️ Contact');
 
         const btnKeys = makeElement('button', {
           className: 'pt-btn',
           onclick: () => PortalModals.openVisitorKeysDialog(this)
-        }, '🔑 Keys & AI');
-
-        const btnJson = makeElement('button', {
-          className: 'pt-btn',
-          onclick: () => PortalModals.openSummaryJsonDialog()
-        }, '⚙️ JSON');
+        }, '🔑 Keys');
 
         const btnDoc = makeElement('button', {
           className: 'pt-btn',
           onclick: () => this.openInDocumentReader('spear_drawing')
-        }, '📖 Doc View');
+        }, '📖 Reader');
 
         const btnGate = makeElement('button', {
           className: isUnlocked ? 'pt-btn pt-btn-amber' : 'pt-btn',
@@ -192,18 +247,17 @@ class Portal {
               }
             }
           }
-        }, isUnlocked ? '🔓 Unlocked' : '🔒 Sensitive');
+        }, isUnlocked ? '🔓' : '🔒');
 
         return makeElement('header', { className: 'pt-topbar' }, [
           makeElement('div', { className: 'pt-brand', onclick: () => { this.activeCategory = 'all'; this.searchQuery = ''; this.refresh(); } }, [
             makeElement('span', { className: 'pt-brand-dot' }),
-            makeElement('span', { className: 'pt-brand-title' }, 'ROB BROWN • LIVING PORTAL'),
-            makeElement('span', { className: 'pt-brand-sub' }, 'Portal v1.1')
+            makeElement('span', { className: 'pt-brand-title' }, 'ROB BROWN • DIGITAL TWIN & PORTAL'),
+            makeElement('span', { className: 'pt-brand-sub' }, 'Portal v1.4')
           ]),
-          makeElement('div', { className: 'pt-actions' }, [btnMap, btnDemo, btnCommentAny, btnTour, btnKeys, btnJson, btnDoc, btnGate])
+          makeElement('div', { className: 'pt-actions' }, [btnMap, btnCart, btnTheme, btnPresent, btnDemo, btnCommentAny, btnContact, btnKeys, btnDoc, btnGate])
         ]);
       }
-
   _buildHeroSection() {
         const topIntro = makeElement('div', { className: 'pt-hero-top-grid' }, [
           makeElement('div', {}, [
@@ -244,6 +298,7 @@ class Portal {
         }
         return makeElement('div', { id: 'pt-hero-constellation-box' }, 'Loading Spatial Map...');
       }
+
   _buildKeysBanner() {
       return makeElement('section', { className: 'pt-keys-panel', 'data-block-id': 'portal_keys_banner' }, [
         makeElement('div', { style: { flex: '1 1 460px' } }, [
@@ -251,10 +306,14 @@ class Portal {
             '🧠 FOR VISITORS: PASTE INTO AN AI TO ASK QUESTIONS • FOR ROB: NO MORE PAPERWORK PARALYSIS'
           ),
           makeElement('div', { style: { fontSize: '13px', color: '#cbd5e1', lineHeight: '1.58' } },
-            'Most items here are living web documents (a document subset inside the JavaScript/Luno system), alongside a few interactive apps. Visitors can click "Copy Full Briefing MD" or "Keys & AI Export" to paste a complete prompt into ChatGPT, Claude, or Gemini and ask questions directly. For me, having everything structured here prevents paperwork avoidance—letting me load my whole situation into an AI without re-typing stressful history so it can tell me the next step, while also using Luno to edit documents and software.'
+            'Most items here are living web documents (a document subset inside the JavaScript/Luno system), alongside a few interactive apps. Visitors can click "Copy Full Briefing MD", open the Deep Block Tree, or use Cart to paste a complete prompt into ChatGPT, Claude, or Gemini and ask questions directly.'
           )
         ]),
         makeElement('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [
+          typeof PortalPromptBuilder !== 'undefined' ? makeElement('button', {
+            className: 'pt-btn pt-btn-cyan',
+            onclick: () => this.openDeepTreeBuilder()
+          }, '🌳 Deep Block Tree') : null,
           makeElement('button', {
             className: 'pt-btn pt-btn-emerald',
             onclick: async () => {
@@ -269,10 +328,9 @@ class Portal {
             className: 'pt-btn pt-btn-amber',
             onclick: () => navigator.clipboard?.writeText(PortalData.getUnprimedVerificationPrompt()).then(() => alert('✓ Copied blind verification prompt!'))
           }, '🔎 Copy Verification Prompt')
-        ])
+        ].filter(Boolean))
       ]);
     }
-
   _buildToolbar() {
       const categories = PortalData.getCategories();
 
@@ -323,6 +381,12 @@ class Portal {
           ? PortalConstellationStage.getCommentStats(p.id)
           : { total: 0 };
 
+        const cartState = typeof PortalPromptCart !== 'undefined' ? PortalPromptCart.getState() : { items: {} };
+        const inCartLvl = cartState.items[p.id] || null;
+        const estTkn = typeof PortalPromptCart !== 'undefined'
+          ? PortalPromptCart.estimateTokens(p, inCartLvl || 'L2')
+          : 0;
+
         const card = makeElement('article', {
           className: 'pt-card',
           'data-block-id': `pillar_${p.id}`,
@@ -365,6 +429,12 @@ class Portal {
             style: { fontSize: '11px', padding: '5px 10px', borderColor: `${p.accent}88`, color: p.accent }
           }, p.openLabel || '📄 Open Document ↗'),
           makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+            typeof PortalPromptCart !== 'undefined' ? makeElement('button', {
+              className: `pt-btn ${inCartLvl ? 'pt-btn-amber' : ''}`,
+              style: { fontSize: '11px', padding: '4px 9px' },
+              title: 'Toggle into AI Prompt Cart',
+              onclick: () => PortalPromptCart.toggleItem(p.id, 'L2')
+            }, inCartLvl ? `✓ Cart (${inCartLvl} ~${estTkn})` : `+ Cart (~${estTkn})`) : null,
             makeElement('button', {
               className: `pt-btn ${stats.total > 0 ? 'pt-btn-emerald' : ''}`,
               style: { fontSize: '11px', padding: '4px 9px' },
@@ -386,7 +456,7 @@ class Portal {
               style: { fontSize: '11px', padding: '4px 9px' },
               onclick: () => this.openInDocumentReader(p.docPageId)
             }, '📖 Chapter')
-          ])
+          ].filter(Boolean))
         ]));
 
         return card;
@@ -405,123 +475,124 @@ class Portal {
     }
 
   async _renderDocumentMode() {
-      this._teardownDocumentReader();
-      if (this.aardvark) {
-        this.aardvark.destroy();
-        this.aardvark = null;
-      }
-      this.rootElement.innerHTML = '';
-
-      const pages = [
-        { id: 'spear_drawing', title: '1. Freeform Curve Drawing' },
-        { id: 'spear_economics', title: '2. Economics of Automation' },
-        { id: 'spear_accucad', title: '3. AccuCAD 3D Workstation' },
-        { id: 'luno', title: '4. Luno Workspace & Protocol' },
-        { id: 'homesetup', title: '5. Home Setup & Fleet' },
-        { id: 'career', title: '6. AccuDraw & Aardvark Record' },
-        { id: 'financial', title: '7. Financial Valuation Record' },
-        { id: 'family', title: '8. Family & Stability Context' },
-        { id: 'economics', title: '9. Master Opus & Library Hub' },
-        { id: 'visitor_keys', title: '10. Keys to the System & AI Export' }
-      ];
-
-      const methodMap = {};
-      Object.getOwnPropertyNames(PortalDocContent).forEach(k => {
-        if (typeof PortalDocContent[k] === 'function' && k !== 'getMeta' && k !== 'manifest') {
-          methodMap[k] = PortalDocContent[k].bind(PortalDocContent);
+        this._teardownDocumentReader();
+        if (this.aardvark) {
+          this.aardvark.destroy();
+          this.aardvark = null;
         }
-      });
+        this.rootElement.innerHTML = '';
 
-      const sectionPages = pages.map(p => ({
-        id: p.id,
-        title: p.title,
-        docClass: () => ({
-          name: 'PortalDocContent',
-          getMeta: () => PortalDocContent.getMeta(p.id),
-          manifest: () => PortalDocContent.manifest().filter(s => s.section === p.id),
-          ...methodMap
-        })
-      }));
+        const pages = [
+          { id: 'spear_drawing', title: '1. Freeform Curve Drawing' },
+          { id: 'spear_economics', title: '2. Economics of Automation' },
+          { id: 'spear_accucad', title: '3. AccuCAD 3D Workstation' },
+          { id: 'luno', title: '4. Luno Workspace & Protocol' },
+          { id: 'homesetup', title: '5. Home Setup & Fleet' },
+          { id: 'career', title: '6. AccuDraw & Aardvark Record' },
+          { id: 'financial', title: '7. Financial Valuation Record' },
+          { id: 'family', title: '8. Family & Stability Context' },
+          { id: 'economics', title: '9. Master Opus & Library Hub' },
+          { id: 'visitor_keys', title: '10. Keys to the System & AI Export' },
+          { id: 'wonderland_roadmap', title: '11. Wonderland Roadmap & Handoff' },
+          { id: 'cad_modularization', title: '12. Digital Twin & AccuCAD Split Spec' }
+        ];
 
-      this.reader = new DocumentReader({
-        container: this.rootElement,
-        brandTitle: 'Portal • Document View',
-        brandIcon: '🏛️',
-        dossierId: 'Portal',
-        disableEmptyHashFallback: true,
-        pages: sectionPages,
-        itemNotes: globalThis.CadPlanItemNotes || null,
-        itemNotesClass: globalThis.CadPlanItemNotes || null,
-        editorClass: globalThis.CadPlanDocumentEditor || null
-      });
+        const methodMap = {};
+        Object.getOwnPropertyNames(PortalDocContent).forEach(k => {
+          if (typeof PortalDocContent[k] === 'function' && k !== 'getMeta' && k !== 'manifest') {
+            methodMap[k] = PortalDocContent[k].bind(PortalDocContent);
+          }
+        });
 
-      if (this.pendingDocPageId && sectionPages.some(p => p.id === this.pendingDocPageId)) {
-        this.reader.currentPageId = this.pendingDocPageId;
-      }
+        const sectionPages = pages.map(p => ({
+          id: p.id,
+          title: p.title,
+          docClass: () => ({
+            name: 'PortalDocContent',
+            getMeta: () => PortalDocContent.getMeta(p.id),
+            manifest: () => PortalDocContent.manifest().filter(s => s.section === p.id),
+            ...methodMap
+          })
+        }));
 
-      const origSwitchPage = this.reader.switchPage.bind(this.reader);
-      this.reader.switchPage = (pageId, updateUrl = true) => {
-        origSwitchPage(pageId, updateUrl);
-        this._populateDocSidePanel(sectionPages);
-        this._renderDocNavBar(sectionPages);
-      };
+        this.reader = new DocumentReader({
+          container: this.rootElement,
+          brandTitle: 'Portal • Document View',
+          brandIcon: '🏛️',
+          dossierId: 'Portal',
+          disableEmptyHashFallback: true,
+          pages: sectionPages,
+          itemNotes: globalThis.CadPlanItemNotes || null,
+          itemNotesClass: globalThis.CadPlanItemNotes || null,
+          editorClass: globalThis.CadPlanDocumentEditor || null
+        });
 
-      await this.reader.init();
+        if (this.pendingDocPageId && sectionPages.some(p => p.id === this.pendingDocPageId)) {
+          this.reader.currentPageId = this.pendingDocPageId;
+        }
 
-      if (this.reader.navBar) {
-        const leftNavGroup = this.reader.navBar.firstElementChild;
-        if (leftNavGroup) {
-          const backPortalBtn = makeElement('button', {
-            className: 'dr-nav-btn',
-            id: 'pt-doc-back-portal-btn',
-            title: 'Return to Portal Front Page',
-            style: {
-              padding: '5px 12px',
-              fontSize: '0.78rem',
-              fontWeight: '800',
-              color: '#070a13',
-              background: 'linear-gradient(135deg, #0284c7 0%, #00f2fe 100%)',
-              border: 'none',
-              borderRadius: '20px'
-            },
-            onclick: () => this.goToFrontPage(true)
-          }, '← Portal');
-          leftNavGroup.insertBefore(backPortalBtn, leftNavGroup.firstChild);
+        const origSwitchPage = this.reader.switchPage.bind(this.reader);
+        this.reader.switchPage = (pageId, updateUrl = true) => {
+          origSwitchPage(pageId, updateUrl);
+          this._populateDocSidePanel(sectionPages);
+          this._renderDocNavBar(sectionPages);
+        };
 
-          const brandEl = leftNavGroup.querySelector('.dr-brand');
-          if (brandEl) {
-            brandEl.onclick = () => this.goToFrontPage(true);
+        await this.reader.init();
+
+        if (this.reader.navBar) {
+          const leftNavGroup = this.reader.navBar.firstElementChild;
+          if (leftNavGroup) {
+            const backPortalBtn = makeElement('button', {
+              className: 'dr-nav-btn',
+              id: 'pt-doc-back-portal-btn',
+              title: 'Return to Portal Front Page',
+              style: {
+                padding: '5px 12px',
+                fontSize: '0.78rem',
+                fontWeight: '800',
+                color: '#070a13',
+                background: 'linear-gradient(135deg, #0284c7 0%, #00f2fe 100%)',
+                border: 'none',
+                borderRadius: '20px'
+              },
+              onclick: () => this.goToFrontPage(true)
+            }, '← Portal');
+            leftNavGroup.insertBefore(backPortalBtn, leftNavGroup.firstChild);
+
+            const brandEl = leftNavGroup.querySelector('.dr-brand');
+            if (brandEl) {
+              brandEl.onclick = () => this.goToFrontPage(true);
+            }
           }
         }
+
+        if (typeof CadPlanAardvark !== 'undefined') {
+          this.aardvark = new CadPlanAardvark({
+            container: this.rootElement,
+            dossierId: 'Portal',
+            itemNotes: globalThis.CadPlanItemNotes || null,
+            documentReader: this.reader
+          });
+          this.aardvark.init();
+          this.reader.aardvark = this.aardvark;
+        }
+
+        if (typeof SidePanel !== 'undefined') {
+          this.sidePanel = new SidePanel('left', 300, null);
+          this.reader.options.sidePanel = this.sidePanel;
+          this._populateDocSidePanel(sectionPages);
+          if (window.innerWidth >= 860) this.sidePanel.open();
+        }
+
+        this._renderDocNavBar(sectionPages);
+
+        if (this.pendingAnchorId) {
+          const anchor = this.pendingAnchorId;
+          this.pendingAnchorId = null;
+          setTimeout(() => this.reader?.highlightTarget(anchor), 250);
+        }
       }
-
-      if (typeof CadPlanAardvark !== 'undefined') {
-        this.aardvark = new CadPlanAardvark({
-          container: this.rootElement,
-          dossierId: 'Portal',
-          itemNotes: globalThis.CadPlanItemNotes || null,
-          documentReader: this.reader
-        });
-        this.aardvark.init();
-        this.reader.aardvark = this.aardvark;
-      }
-
-      if (typeof SidePanel !== 'undefined') {
-        this.sidePanel = new SidePanel('left', 300, null);
-        this.reader.options.sidePanel = this.sidePanel;
-        this._populateDocSidePanel(sectionPages);
-        if (window.innerWidth >= 860) this.sidePanel.open();
-      }
-
-      this._renderDocNavBar(sectionPages);
-
-      if (this.pendingAnchorId) {
-        const anchor = this.pendingAnchorId;
-        this.pendingAnchorId = null;
-        setTimeout(() => this.reader?.highlightTarget(anchor), 250);
-      }
-    }
-
   _populateDocSidePanel(pages) {
       if (!this.sidePanel) return;
       this.sidePanel.header.innerHTML = '';
@@ -577,6 +648,8 @@ class Portal {
     }
 
   destroy() {
+        if (typeof PortalGlbShowroom !== 'undefined') PortalGlbShowroom.destroyActive();
+        if (typeof PortalPresenterMode !== 'undefined') PortalPresenterMode.stop();
         if (typeof PortalConstellationStage !== 'undefined' && PortalConstellationStage._activeStage) {
           PortalConstellationStage._activeStage.close(true);
         }
@@ -596,37 +669,39 @@ class Portal {
         if (globalThis._cadPlanInstance === this) globalThis._cadPlanInstance = null;
         this.rootElement = null;
       }
+
   _buildChapterDirectory() {
-        const chapters = [
-          { id: 'spear_drawing', num: '1', label: 'Kinetic Curve & Markup Studio', col: '#00f2fe' },
-          { id: 'spear_economics', num: '2', label: 'Economics of Automation', col: '#34d399' },
-          { id: 'spear_accucad', num: '3', label: 'CadPlan Spec & AccuCAD 3D', col: '#38bdf8' },
-          { id: 'luno', num: '4', label: 'Luno Workspace & Protocol', col: '#38bdf8' },
-          { id: 'homesetup', num: '5', label: 'Home Setup & Fleet', col: '#10b981' },
-          { id: 'career', num: '6', label: 'AccuDraw & Aardvark Record', col: '#60a5fa' },
-          { id: 'financial', num: '7', label: 'Financial Valuation Record', col: '#f59e0b' },
-          { id: 'family', num: '8', label: 'Family & Stability Context', col: '#c084fc' },
-          { id: 'economics', num: '9', label: 'Opus Router & Library', col: '#a78bfa' },
-          { id: 'visitor_keys', num: '10', label: 'Keys & AI Export Guide', col: '#00f2fe' }
-        ];
+          const chapters = [
+            { id: 'spear_drawing', num: '1', label: 'Kinetic Curve & Markup Studio', col: '#00f2fe' },
+            { id: 'spear_economics', num: '2', label: 'Economics of Automation', col: '#34d399' },
+            { id: 'spear_accucad', num: '3', label: 'CadPlan Spec & AccuCAD 3D', col: '#38bdf8' },
+            { id: 'luno', num: '4', label: 'Luno Workspace & Protocol', col: '#38bdf8' },
+            { id: 'homesetup', num: '5', label: 'Home Setup & Fleet', col: '#10b981' },
+            { id: 'career', num: '6', label: 'AccuDraw & Aardvark Record', col: '#60a5fa' },
+            { id: 'financial', num: '7', label: 'Financial Valuation Record', col: '#f59e0b' },
+            { id: 'family', num: '8', label: 'Family & Stability Context', col: '#c084fc' },
+            { id: 'economics', num: '9', label: 'Opus Router & Library', col: '#a78bfa' },
+            { id: 'visitor_keys', num: '10', label: 'Keys & AI Export Guide', col: '#00f2fe' },
+            { id: 'wonderland_roadmap', num: '11', label: 'Wonderland Roadmap & Plan', col: '#f472b6' },
+            { id: 'cad_modularization', num: '12', label: 'Digital Twin & AccuCAD Split Spec', col: '#00f2fe' }
+          ];
 
-        return makeElement('section', { className: 'pt-chapter-strip', 'data-block-id': 'portal_chapter_index' }, [
-          makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' } }, [
-            makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '12px', color: '#00f2fe' } }, '📖 PORTAL DOCUMENT CHAPTERS (Click any numbered chapter to open & read)'),
-            makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10.5px', color: '#94a3b8' } }, '10 Integrated Chapters')
-          ]),
-          makeElement('div', { className: 'pt-chapter-grid' },
-            chapters.map(ch => makeElement('button', {
-              className: 'pt-chapter-pill',
-              onclick: () => this.openInDocumentReader(ch.id)
-            }, [
-              makeElement('span', { style: { color: ch.col, fontWeight: '800' } }, `${ch.num}.`),
-              makeElement('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, ch.label)
-            ]))
-          )
-        ]);
-      }
-
+          return makeElement('section', { className: 'pt-chapter-strip', 'data-block-id': 'portal_chapter_index' }, [
+            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' } }, [
+              makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '12px', color: '#00f2fe' } }, '📖 PORTAL DOCUMENT CHAPTERS (Click any numbered chapter to open & read)'),
+              makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10.5px', color: '#94a3b8' } }, '12 Integrated Chapters')
+            ]),
+            makeElement('div', { className: 'pt-chapter-grid' },
+              chapters.map(ch => makeElement('button', {
+                className: 'pt-chapter-pill',
+                onclick: () => this.openInDocumentReader(ch.id)
+              }, [
+                makeElement('span', { style: { color: ch.col, fontWeight: '800' } }, `${ch.num}.`),
+                makeElement('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, ch.label)
+              ]))
+            )
+          ]);
+        }
   _renderDocNavBar(pages) {
       const existing = document.getElementById('pt-doc-nav-bar');
       if (existing) existing.remove();
@@ -785,7 +860,11 @@ class Portal {
     }
 
   _getHashRoute() {
-      const docPages = ['spear_drawing', 'spear_economics', 'spear_accucad', 'luno', 'homesetup', 'career', 'financial', 'family', 'economics', 'visitor_keys'];
+      const docPages = [
+        'spear_drawing', 'spear_economics', 'spear_accucad', 'luno',
+        'homesetup', 'career', 'financial', 'family', 'economics',
+        'visitor_keys', 'wonderland_roadmap', 'cad_modularization'
+      ];
       const rawHash = (window.location.hash || '').replace(/^#\/?/, '');
       if (!rawHash || rawHash === 'frontpage') {
         return { mode: 'frontpage', pageId: null, anchorId: null, projectName: null };
@@ -793,10 +872,20 @@ class Portal {
       const parts = rawHash.split('/').filter(Boolean);
       const first = parts[0] || '';
       if (first === 'composed') {
-        return { mode: 'composed', pageId: parts[1] || 'all', anchorId: null, projectName: null };
+        return {
+          mode: 'composed',
+          pageId: parts[1] || null,
+          anchorId: parts[2] || null,
+          projectName: null
+        };
       }
       if (first === 'app' && parts[1]) {
-        return { mode: 'project', projectName: parts[1], pageId: parts[2] || null, anchorId: parts[3] || null };
+        return {
+          mode: 'project',
+          projectName: parts[1],
+          pageId: parts[2] || null,
+          anchorId: parts[3] || null
+        };
       }
       if (first === 'doc') {
         const p = docPages.includes(parts[1]) ? parts[1] : 'spear_drawing';
@@ -937,143 +1026,165 @@ class Portal {
     }
 
   async _renderInPlaceProject(projectName, pageId = null, anchorId = null) {
-        this._teardownActiveSubView();
-        if (this.aardvark) {
-          this.aardvark.destroy();
-          this.aardvark = null;
+      this._teardownActiveSubView();
+      if (this.aardvark) {
+        this.aardvark.destroy();
+        this.aardvark = null;
+      }
+
+      this.rootElement.innerHTML = '';
+      const loadingCard = makeElement('div', {
+        style: { padding: '48px 20px', textAlign: 'center', fontFamily: 'var(--pt-mono)', color: '#00f2fe', fontSize: '14px' }
+      }, `⚡ Loading [${projectName}] in-place into Portal SPA...`);
+      this.rootElement.appendChild(loadingCard);
+
+      try {
+        globalThis._lunoSpaHostContext = {
+          activeProject: projectName,
+          hashPrefix: `app/${projectName}/`,
+          onNavigateHome: () => this.goToFrontPage(true),
+          onOpenComposed: () => this.openComposedPage(true)
+        };
+
+        const { EntryClass, methodName, meta } = await LunoLoader.loadProjectIntoSpa(projectName);
+        if (!EntryClass) {
+          throw new Error(`Entrypoint class for [${projectName}] could not be loaded.`);
         }
 
         this.rootElement.innerHTML = '';
-        const loadingCard = makeElement('div', {
-          style: { padding: '48px 20px', textAlign: 'center', fontFamily: 'var(--pt-mono)', color: '#00f2fe', fontSize: '14px' }
-        }, `⚡ Loading [${projectName}] in-place into Portal SPA...`);
-        this.rootElement.appendChild(loadingCard);
+        const hostWrap = makeElement('div', {
+          id: 'pt-spa-host-wrap',
+          style: { width: '100%', minHeight: '100vh', position: 'relative' }
+        });
 
-        try {
-          globalThis._lunoSpaHostContext = {
-            activeProject: projectName,
-            hashPrefix: `app/${projectName}/`,
-            onNavigateHome: () => this.goToFrontPage(true),
-            onOpenComposed: () => this.openComposedPage(true)
-          };
+        const docReaderApps = new Set(['Opus', 'HomeSetup', 'CadPlan', 'EconomicsOfAutomation', 'QuoraToys', 'Comments']);
+        const isDocReaderApp = docReaderApps.has(projectName);
 
-          const { EntryClass, methodName, meta } = await LunoLoader.loadProjectIntoSpa(projectName);
-          if (!EntryClass) {
-            throw new Error(`Entrypoint class for [${projectName}] could not be loaded.`);
-          }
-
-          this.rootElement.innerHTML = '';
-          const hostWrap = makeElement('div', {
-            id: 'pt-spa-host-wrap',
-            style: { width: '100%', minHeight: '100vh', position: 'relative' }
-          });
-
-          const docReaderApps = new Set(['Opus', 'HomeSetup', 'CadPlan', 'EconomicsOfAutomation', 'QuoraToys', 'Comments']);
-          const isDocReaderApp = docReaderApps.has(projectName);
-
-          if (!isDocReaderApp) {
-            hostWrap.appendChild(this._buildInPlaceSpaBar(projectName));
-          }
-
-          const appMount = makeElement('div', {
-            id: 'pt-spa-app-mount',
-            style: { width: '100%', minHeight: isDocReaderApp ? '100vh' : 'calc(100vh - 54px)', position: 'relative' }
-          });
-          hostWrap.appendChild(appMount);
-          this.rootElement.appendChild(hostWrap);
-
-          if (!isDocReaderApp) {
-            this._installRelativeAssetRewriter(appMount, projectName);
-          }
-
-          const inst = new EntryClass();
-          this.activeInPlaceApp = inst;
-          this.activeInPlaceProject = projectName;
-
-          if (typeof inst[methodName] === 'function') {
-            await inst[methodName]({ container: appMount, meta });
-          } else if (typeof EntryClass[methodName] === 'function') {
-            await EntryClass[methodName]({ container: appMount, meta });
-          }
-
-          if (meta && meta.universalComments && typeof LunoLoader !== 'undefined' && typeof LunoLoader.ensureCommentsLoaded === 'function') {
-            LunoLoader.ensureCommentsLoaded().then(() => {
-              if (typeof UniversalCommentsOverlay !== 'undefined' && appMount.isConnected) {
-                UniversalCommentsOverlay.attach(appMount, { dossierId: projectName, pageId: 'overview' });
-              }
-            }).catch(() => {});
-          }
-
-          if (pageId && inst.reader && typeof inst.reader.switchPage === 'function' && inst.reader.currentPageId !== pageId) {
-            inst.reader.switchPage(pageId, false);
-          }
-          if (anchorId && inst.reader && typeof inst.reader.highlightTarget === 'function') {
-            setTimeout(() => inst.reader.highlightTarget(anchorId), 260);
-          }
-        } catch (err) {
-          this.rootElement.innerHTML = '';
-          this.rootElement.appendChild(this._buildInPlaceSpaBar(projectName));
-          this.rootElement.appendChild(makeElement('div', {
-            style: { maxWidth: '720px', margin: '40px auto', padding: '20px', background: '#2c080a', border: '2px solid #f85149', borderRadius: '10px', color: '#ff7b72', fontFamily: 'monospace' }
-          }, [
-            makeElement('h3', {}, `⚠️ Could not load [${projectName}] in-place`),
-            makeElement('pre', { style: { whiteSpace: 'pre-wrap', marginTop: '10px', fontSize: '12px' } }, err.stack || err.message),
-            makeElement('div', { style: { marginTop: '14px', display: 'flex', gap: '8px' } }, [
-              makeElement('button', { className: 'pt-btn pt-btn-cyan', onclick: () => this.goToFrontPage(true) }, '← Back to Portal'),
-              makeElement('a', { href: PortalData.resolveAppUrl(projectName), target: '_blank', className: 'pt-btn' }, `↗ Open ${projectName} in New Tab`)
-            ])
-          ]));
+        if (!isDocReaderApp) {
+          hostWrap.appendChild(this._buildInPlaceSpaBar(projectName));
         }
-      }
-  _buildInPlaceSpaBar(activeProj) {
-        const projects = [
-          { id: 'situation', label: '⚖️ Situation' },
-          { id: 'ValuationOfAccudraw', label: '📊 Valuation' },
-          { id: 'Opus', label: '🏛️ Master Opus' },
-          { id: 'CadPlan', label: '📐 CadPlan' },
-          { id: 'accudraw', label: '📜 AccuDraw Archive' },
-          { id: 'EconomicsOfAutomation', label: '🤖 Economics' },
-          { id: 'JobsAndAI', label: '📈 Jobs & AI' },
-          { id: 'HomeSetup', label: '🖥️ HomeSetup' },
-          { id: 'QuoraToys', label: '〰️ Curve App' },
-          { id: 'Comments', label: '💬 Comments Docs' },
-          { id: 'TouchController', label: '📱 TouchController' }
-        ];
 
-        const switcher = makeElement('select', {
-          style: {
-            background: '#05080f', color: '#00f2fe', border: '1px solid #1e293b',
-            borderRadius: '6px', padding: '5px 10px', fontFamily: 'var(--pt-mono)', fontSize: '11.5px', fontWeight: '700'
-          },
-          onchange: (e) => {
-            if (e.target.value) this.openProjectInPlace(e.target.value);
-          }
-        }, projects.map(p => makeElement('option', { value: p.id, selected: p.id === activeProj }, p.label)));
+        const mountStyle = projectName === 'accuCad'
+          ? { width: '100%', height: 'calc(100vh - 54px)', position: 'relative', overflow: 'hidden' }
+          : { width: '100%', minHeight: isDocReaderApp ? '100vh' : 'calc(100vh - 54px)', position: 'relative' };
 
-        return makeElement('div', {
-          className: 'pt-topbar',
-          id: 'pt-inplace-spa-bar',
-          style: { borderBottom: '1px solid rgba(0, 242, 254, 0.3)' }
+        const appMount = makeElement('div', {
+          id: 'pt-spa-app-mount',
+          style: mountStyle
+        });
+        hostWrap.appendChild(appMount);
+        this.rootElement.appendChild(hostWrap);
+
+        if (!isDocReaderApp) {
+          this._installRelativeAssetRewriter(appMount, projectName);
+        }
+
+        const inst = new EntryClass();
+        this.activeInPlaceApp = inst;
+        this.activeInPlaceProject = projectName;
+
+        if (typeof inst[methodName] === 'function') {
+          await inst[methodName]({ container: appMount, meta });
+        } else if (typeof EntryClass[methodName] === 'function') {
+          await EntryClass[methodName]({ container: appMount, meta });
+        }
+
+        if (meta && meta.universalComments && typeof LunoLoader !== 'undefined' && typeof LunoLoader.ensureCommentsLoaded === 'function') {
+          LunoLoader.ensureCommentsLoaded().then(() => {
+            if (typeof UniversalCommentsOverlay !== 'undefined' && appMount.isConnected) {
+              UniversalCommentsOverlay.attach(appMount, { dossierId: projectName, pageId: 'overview' });
+            }
+          }).catch(() => {});
+        }
+
+        if (pageId && inst.reader && typeof inst.reader.switchPage === 'function' && inst.reader.currentPageId !== pageId) {
+          inst.reader.switchPage(pageId, false);
+        }
+        if (anchorId && inst.reader && typeof inst.reader.highlightTarget === 'function') {
+          setTimeout(() => inst.reader.highlightTarget(anchorId), 260);
+        }
+      } catch (err) {
+        this.rootElement.innerHTML = '';
+        this.rootElement.appendChild(this._buildInPlaceSpaBar(projectName));
+        this.rootElement.appendChild(makeElement('div', {
+          style: { maxWidth: '720px', margin: '40px auto', padding: '20px', background: '#2c080a', border: '2px solid #f85149', borderRadius: '10px', color: '#ff7b72', fontFamily: 'monospace' }
         }, [
-          makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
-            makeElement('button', { className: 'pt-btn pt-btn-cyan', onclick: () => this.goToFrontPage(true) }, '← Portal Home'),
-            switcher
-          ]),
-          makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
-            makeElement('button', { className: 'pt-btn pt-btn-emerald', onclick: () => this.openComposedPage(true) }, '🧩 Composed Page'),
-            makeElement('button', {
-              className: 'pt-btn pt-btn-purple',
-              onclick: () => DocumentReader.openCommentsHub({ dossierId: activeProj })
-            }, '💬 Comments Hub'),
-            makeElement('a', {
-              href: PortalData.resolveAppUrl(activeProj),
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              className: 'pt-btn'
-            }, '↗ Pop Out Tab')
+          makeElement('h3', {}, `⚠️ Could not load [${projectName}] in-place`),
+          makeElement('pre', { style: { whiteSpace: 'pre-wrap', marginTop: '10px', fontSize: '12px' } }, err.stack || err.message),
+          makeElement('div', { style: { marginTop: '14px', display: 'flex', gap: '8px' } }, [
+            makeElement('button', { className: 'pt-btn pt-btn-cyan', onclick: () => this.goToFrontPage(true) }, '← Back to Portal'),
+            makeElement('a', { href: PortalData.resolveAppUrl(projectName), target: '_blank', className: 'pt-btn' }, `↗ Open ${projectName} in New Tab`)
           ])
-        ]);
+        ]));
       }
+    }
+
+  _buildInPlaceSpaBar(activeProj) {
+      const projects = [
+        { id: 'situation', label: '⚖️ Situation' },
+        { id: 'ValuationOfAccudraw', label: '📊 Valuation' },
+        { id: 'Opus', label: '🏛️ Master Opus' },
+        { id: 'CadPlan', label: '📐 CadPlan' },
+        { id: 'accuCad', label: '🚀 AccuCAD 3D' },
+        { id: 'accudraw', label: '📜 AccuDraw Archive' },
+        { id: 'EconomicsOfAutomation', label: '🤖 Economics' },
+        { id: 'JobsAndAI', label: '📈 Jobs & AI' },
+        { id: 'HomeSetup', label: '🖥️ HomeSetup' },
+        { id: 'QuoraToys', label: '〰️ Curve App' },
+        { id: 'Comments', label: '💬 Comments Docs' },
+        { id: 'Voting', label: '🗳️ Voting' },
+        { id: 'GameTheoryStory', label: '🎭 Game Theory' },
+        { id: 'TouchController', label: '📱 TouchController' }
+      ];
+
+      const switcher = makeElement('select', {
+        style: {
+          background: '#05080f', color: '#00f2fe', border: '1px solid #1e293b',
+          borderRadius: '6px', padding: '5px 10px', fontFamily: 'var(--pt-mono)', fontSize: '11.5px', fontWeight: '700'
+        },
+        onchange: (e) => {
+          if (e.target.value) this.openProjectInPlace(e.target.value);
+        }
+      }, projects.map(p => makeElement('option', { value: p.id, selected: p.id === activeProj }, p.label)));
+
+      const copyLinkBtn = makeElement('button', {
+        className: 'pt-btn',
+        title: 'Copy direct shareable link to this in-place view',
+        onclick: (e) => {
+          const btn = e.currentTarget;
+          const url = `${window.location.origin}${window.location.pathname}#app/${activeProj}`;
+          navigator.clipboard?.writeText(url).then(() => {
+            btn.textContent = '✓ Link Copied!';
+            setTimeout(() => { btn.textContent = '🔗 Copy Link'; }, 1600);
+          });
+        }
+      }, '🔗 Copy Link');
+
+      return makeElement('div', {
+        className: 'pt-topbar',
+        id: 'pt-inplace-spa-bar',
+        style: { borderBottom: '1px solid rgba(0, 242, 254, 0.3)' }
+      }, [
+        makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
+          makeElement('button', { className: 'pt-btn pt-btn-cyan', onclick: () => this.goToFrontPage(true) }, '← Portal Home'),
+          switcher
+        ]),
+        makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
+          copyLinkBtn,
+          makeElement('button', { className: 'pt-btn pt-btn-emerald', onclick: () => this.openComposedPage(true) }, '🧩 Composed Page'),
+          makeElement('button', {
+            className: 'pt-btn pt-btn-purple',
+            onclick: () => DocumentReader.openCommentsHub({ dossierId: activeProj })
+          }, '💬 Comments Hub'),
+          makeElement('a', {
+            href: PortalData.resolveAppUrl(activeProj),
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'pt-btn'
+          }, '↗ Pop Out Tab')
+        ])
+      ]);
+    }
   _installRelativeAssetRewriter(mountEl, projectName) {
       const rewrite = () => {
         mountEl.querySelectorAll('img[src]').forEach(img => {
@@ -1250,10 +1361,26 @@ class Portal {
       document.body.appendChild(hud);
     }
 
-  openPillarComments(pillar, triggerEl = null) {
+  async openPillarComments(pillar, triggerEl = null) {
       if (!pillar) return;
+      const cardEl = triggerEl?.closest('.pt-card') || triggerEl;
+      const sharedThreadId = `thread_Portal_frontpage_${pillar.id}`;
+
+      if (cardEl && typeof DocumentReader !== 'undefined' && typeof DocumentReader.toggleInlineCommentSlot === 'function') {
+        await DocumentReader.toggleInlineCommentSlot(cardEl, {
+          dossierId: 'Portal',
+          pageId: 'frontpage',
+          blockId: pillar.id,
+          threadId: sharedThreadId,
+          blockPreview: pillar.publicSummary.slice(0, 140),
+          forceOpen: true,
+          startComposing: true
+        });
+        window.dispatchEvent(new CustomEvent('portal-comments-updated'));
+        return;
+      }
+
       if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.openBlockNotesDialog === 'function') {
-        const cardEl = triggerEl?.closest('.pt-card') || triggerEl;
         CadPlanItemNotes.openBlockNotesDialog(
           'frontpage',
           pillar.id,
@@ -1276,6 +1403,43 @@ class Portal {
           initialTab: 'comments'
         });
       }
+    }
+  _buildContactAndStellaBanner() {
+      return makeElement('section', {
+        className: 'pt-keys-panel',
+        'data-block-id': 'portal_contact_stella',
+        style: { borderColor: 'rgba(245, 158, 11, 0.42)' }
+      }, [
+        makeElement('div', { style: { flex: '1 1 480px', display: 'flex', flexDirection: 'column', gap: '5px' } }, [
+          makeElement('strong', { style: { color: '#fbbf24', fontFamily: 'var(--pt-mono)', fontSize: '12px' } },
+            '✉️ OPEN DOOR: REACH ROB • FOR STELLA, FAMILY, COUNSEL & COLLABORATORS'
+          ),
+          makeElement('div', { style: { fontSize: '13px', color: '#e2e8f0', lineHeight: '1.55' } },
+            'Here I am—I am available and responding now. I avoided mail and paperwork during an acute breakdown earlier, and I will not let that happen again. Stella: if you ever find this page, your dad loves you, is safe in Chico, and wants to hear from you anytime.'
+          )
+        ]),
+        makeElement('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [
+          makeElement('button', {
+            className: 'pt-btn pt-btn-amber',
+            onclick: () => PortalModals.openContactDialog(this)
+          }, '✉️ Contact & Leave a Note'),
+          makeElement('button', {
+            className: 'pt-btn pt-btn-cyan',
+            onclick: () => this.openInDocumentReader('cad_modularization')
+          }, '🏛️ Read Digital Twin & CAD Plan')
+        ])
+      ]);
+    }
+
+  openDeepTreeBuilder() {
+      if (typeof PortalPromptBuilder === 'undefined') {
+        alert('PortalPromptBuilder is not loaded.');
+        return null;
+      }
+      const host = makeElement('div', { style: { padding: '4px', height: '100%', overflowY: 'auto' } });
+      const dlg = PortalModals._makeDialogBox('🌳 Deep Section & Block Prompt Builder', 980, 720, host);
+      PortalPromptBuilder.render(host, this);
+      return dlg;
     }
 }
 

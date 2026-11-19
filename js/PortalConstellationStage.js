@@ -18,33 +18,44 @@ class PortalConstellationStage {
   }
 
   static getCommentStats(targetId) {
-    let discussionCount = 0;
-    let directiveCount = 0;
-    try {
-      const threadRaw = localStorage.getItem(`local_thread_thread_Portal_frontpage_${targetId}`);
-      if (threadRaw) {
-        const arr = JSON.parse(threadRaw);
-        if (Array.isArray(arr)) discussionCount = arr.length;
-      }
-    } catch (e) {}
+      let discussionCount = 0;
+      let directiveCount = 0;
+      const threadKey = `thread_Portal_frontpage_${targetId}`;
+      const docKey = `doc_Portal_frontpage_${targetId}`;
 
-    try {
-      if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getLocalMap === 'function') {
-        const map = CadPlanItemNotes.getLocalMap();
-        const key = `Portal:frontpage:${targetId}`;
-        if (Array.isArray(map[key])) {
-          directiveCount = map[key].filter(n => n && n.status !== 'resolved').length;
+      try {
+        const threadRaw = localStorage.getItem(`local_thread_${threadKey}`);
+        if (threadRaw) {
+          const arr = JSON.parse(threadRaw);
+          if (Array.isArray(arr)) discussionCount += arr.length;
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
 
-    return {
-      discussionCount,
-      directiveCount,
-      total: discussionCount + directiveCount
-    };
-  }
+      try {
+        const mockThreads = globalThis._sharedMockServerAPI?.db?.threads;
+        if (mockThreads) {
+          const countTree = (arr) => (arr || []).reduce((acc, n) => acc + (n && !n.isDeleted ? 1 : 0) + countTree(n?.children), 0);
+          discussionCount += countTree(mockThreads[threadKey]);
+          discussionCount += countTree(mockThreads[docKey]);
+        }
+      } catch (e) {}
 
+      try {
+        if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getLocalMap === 'function') {
+          const map = CadPlanItemNotes.getLocalMap();
+          const key = `Portal:frontpage:${targetId}`;
+          if (Array.isArray(map[key])) {
+            directiveCount = map[key].filter(n => n && n.status !== 'resolved').length;
+          }
+        }
+      } catch (e) {}
+
+      return {
+        discussionCount,
+        directiveCount,
+        total: discussionCount + directiveCount
+      };
+    }
   static _injectStyles() {
     if (typeof applyCss !== 'function') return;
     const css = `
@@ -1516,46 +1527,65 @@ class PortalConstellationStage {
   }
 
   _launchSubNode(sub, pillar, forceMode = null) {
-    if (!sub) return;
-    if (sub.action === 'copy_blind') {
-      navigator.clipboard?.writeText(PortalData.getUnprimedVerificationPrompt()).then(() => {
-        this._flashStageNotice('✓ Copied blind verification prompt! Paste into incognito Google Search or Gemini.');
-      });
-      return;
+      if (!sub) return;
+      if (sub.action === 'copy_blind') {
+        navigator.clipboard?.writeText(PortalData.getUnprimedVerificationPrompt()).then(() => {
+          this._flashStageNotice('✓ Copied blind verification prompt! Paste into incognito Google Search or Gemini.');
+        });
+        return;
+      }
+
+      if (sub.action === 'launch_glb' && typeof PortalGlbShowroom !== 'undefined') {
+        this.closeSplitPreview();
+        this.closeInlineFrame();
+        const bodyHost = makeElement('div', { style: { flex: '1', minHeight: 0, overflow: 'auto', background: '#050810' } });
+        const bar = makeElement('div', { className: 'pt-stage-frame-bar' }, [
+          makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } }, [
+            makeElement('button', {
+              className: 'pt-btn pt-btn-cyan',
+              onclick: () => { PortalGlbShowroom.destroyActive(); this.closeInlineFrame(); }
+            }, '← Back to Spatial Map'),
+            makeElement('strong', { style: { fontSize: '12.5px', color: '#00f2fe' } }, '🚗 .GLB 3D Showroom + AccuDraw')
+          ]),
+          makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10.5px', color: '#94a3b8' } }, 'Click object • Drag or Lock X/Y • T/F/S Plane • Drop any .glb')
+        ]);
+        this.frameLayer = makeElement('div', { className: 'pt-stage-frame-layer' }, [bar, bodyHost]);
+        this.workspace.appendChild(this.frameLayer);
+        PortalGlbShowroom.mount(bodyHost);
+        return;
+      }
+
+      const mode = forceMode || this.openPref;
+      if (mode === 'reader' && (sub.docPageId || pillar?.docPageId)) {
+        const targetDocPage = sub.docPageId || pillar.docPageId;
+        this.close(true);
+        this.portalApp.openInDocumentReader(targetDocPage);
+        return;
+      }
+
+      if (!sub.url && sub.docPageId) {
+        this.drawerTab = 'contents';
+        this.closeSplitPreview();
+        this._syncDrawerTabs();
+        this._renderDrawer();
+        return;
+      }
+
+      const url = sub.url || pillar?.url;
+      if (!url) return;
+
+      if (mode === 'newtab') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (mode === 'split') {
+        this.openSplitPreview(url, `${pillar?.icon || '📄'} ${sub.label}`, sub.id || pillar?.id);
+        return;
+      }
+
+      this.openInlineFrame(url, `${pillar?.icon || '📄'} ${sub.label}`, sub.id || pillar?.id);
     }
-
-    const mode = forceMode || this.openPref;
-    if (mode === 'reader' && (sub.docPageId || pillar?.docPageId)) {
-      const targetDocPage = sub.docPageId || pillar.docPageId;
-      this.close(true);
-      this.portalApp.openInDocumentReader(targetDocPage);
-      return;
-    }
-
-    if (!sub.url && sub.docPageId) {
-      this.drawerTab = 'contents';
-      this.closeSplitPreview();
-      this._syncDrawerTabs();
-      this._renderDrawer();
-      return;
-    }
-
-    const url = sub.url || pillar?.url;
-    if (!url) return;
-
-    if (mode === 'newtab') {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    if (mode === 'split') {
-      this.openSplitPreview(url, `${pillar?.icon || '📄'} ${sub.label}`, sub.id || pillar?.id);
-      return;
-    }
-
-    this.openInlineFrame(url, `${pillar?.icon || '📄'} ${sub.label}`, sub.id || pillar?.id);
-  }
-
   openSplitPreview(url, title, targetId) {
     this.closeInlineFrame();
     this.closeSplitPreview();
@@ -1704,98 +1734,104 @@ class PortalConstellationStage {
   }
 
   _renderContentsDrawer(p, stats) {
-    const head = makeElement('div', {
-      style: { borderLeft: `3.5px solid ${p.accent}`, paddingLeft: '11px', display: 'flex', flexDirection: 'column', gap: '3px' }
-    }, [
-      makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '9.5px', fontWeight: '800', color: p.accent } }, p.badge),
-      makeElement('h3', { style: { fontSize: '16px', fontWeight: '800', color: '#f8fafc', margin: 0 } }, `${p.icon} ${p.name}`),
-      makeElement('div', { style: { fontSize: '11.5px', color: '#94a3b8' } }, p.subtitle)
-    ]);
+      const head = makeElement('div', {
+        style: { borderLeft: `3.5px solid ${p.accent}`, paddingLeft: '11px', display: 'flex', flexDirection: 'column', gap: '3px' }
+      }, [
+        makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '9.5px', fontWeight: '800', color: p.accent } }, p.badge),
+        makeElement('h3', { style: { fontSize: '16px', fontWeight: '800', color: '#f8fafc', margin: 0 } }, `${p.icon} ${p.name}`),
+        makeElement('div', { style: { fontSize: '11.5px', color: '#94a3b8' } }, p.subtitle)
+      ]);
 
-    const actions = makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
-      makeElement('button', {
-        className: 'pt-btn pt-btn-cyan',
-        style: { flex: '1', justifyContent: 'center' },
-        onclick: () => this.openSplitPreview(p.url, `${p.icon} ${p.name}`, p.id)
-      }, '◧ View Live Side-by-Side'),
-      makeElement('a', {
-        href: p.url, target: '_blank', rel: 'noopener noreferrer', className: 'pt-btn'
-      }, '↗ Tab'),
-      makeElement('button', {
-        className: 'pt-btn pt-btn-emerald',
-        onclick: () => { this.drawerTab = 'comments'; this._syncDrawerTabs(); this._renderDrawer(); }
-      }, `💬 (${stats.total})`)
-    ]);
+      const inCartLvl = typeof PortalPromptCart !== 'undefined' ? (PortalPromptCart.getState().items[p.id] || null) : null;
+      const tkn = typeof PortalPromptCart !== 'undefined' ? PortalPromptCart.estimateTokens(p, inCartLvl || 'L2') : 0;
 
-    const contentBox = makeElement('div', { className: 'pt-reader-content-box' });
+      const actions = makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+        makeElement('button', {
+          className: 'pt-btn pt-btn-cyan',
+          style: { flex: '1', justifyContent: 'center' },
+          onclick: () => this.openSplitPreview(p.url, `${p.icon} ${p.name}`, p.id)
+        }, '◧ View Live Side-by-Side'),
+        typeof PortalPromptCart !== 'undefined' ? makeElement('button', {
+          className: `pt-btn ${inCartLvl ? 'pt-btn-amber' : ''}`,
+          onclick: () => { PortalPromptCart.toggleItem(p.id, 'L2'); this._renderDrawer(); }
+        }, inCartLvl ? `✓ Cart (${inCartLvl})` : `+ Cart (~${tkn})`) : null,
+        makeElement('a', {
+          href: p.url, target: '_blank', rel: 'noopener noreferrer', className: 'pt-btn'
+        }, '↗ Tab'),
+        makeElement('button', {
+          className: 'pt-btn pt-btn-emerald',
+          onclick: () => { this.drawerTab = 'comments'; this._syncDrawerTabs(); this._renderDrawer(); }
+        }, `💬 (${stats.total})`)
+      ].filter(Boolean));
 
-    const docPageId = p.docPageId;
-    const hasDocContent = typeof PortalDocContent !== 'undefined' && typeof PortalDocContent.manifest === 'function';
-    const secDefs = hasDocContent ? PortalDocContent.manifest().filter(s => s.section === docPageId) : [];
+      const contentBox = makeElement('div', { className: 'pt-reader-content-box' });
 
-    if (secDefs.length > 0) {
-      secDefs.forEach(sec => {
-        if (sec.title) contentBox.appendChild(makeElement('div', { className: 'pt-reader-sec-title' }, sec.title));
-        (sec.blocks || []).forEach(b => {
-          if (b.sensitive && typeof SensitiveContextGate !== 'undefined' && !SensitiveContextGate.isUnlocked()) {
-            contentBox.appendChild(SensitiveContextGate.renderLockedBlock(b, () => this._renderDrawer()));
-            return;
-          }
-          if (typeof PortalDocContent[b.id] === 'function') {
-            const items = PortalDocContent[b.id]();
-            const arr = Array.isArray(items) ? items : [items];
-            if (b.semiSensitive) {
-              const det = makeElement('details', {
-                style: { background: 'rgba(15,23,42,0.7)', border: '1px solid #1e293b', borderRadius: '6px', padding: '8px 10px' }
-              }, [
-                makeElement('summary', { style: { cursor: 'pointer', fontSize: '11.5px', fontWeight: '700', color: '#94a3b8' } }, `▸ ${b.semiSensitiveLabel || 'Additional Context'}`),
-                ...arr.map(t => makeElement('p', { className: 'pt-reader-para', style: { marginTop: '8px' } }, String(t).replace(/\*\*/g, '')))
-              ]);
-              contentBox.appendChild(det);
-            } else {
-              arr.forEach(t => {
-                contentBox.appendChild(makeElement('p', { className: 'pt-reader-para' }, String(t).replace(/\*\*/g, '')));
-              });
+      const docPageId = p.docPageId;
+      const hasDocContent = typeof PortalDocContent !== 'undefined' && typeof PortalDocContent.manifest === 'function';
+      const secDefs = hasDocContent ? PortalDocContent.manifest().filter(s => s.section === docPageId) : [];
+
+      if (secDefs.length > 0) {
+        secDefs.forEach(sec => {
+          if (sec.title) contentBox.appendChild(makeElement('div', { className: 'pt-reader-sec-title' }, sec.title));
+          (sec.blocks || []).forEach(b => {
+            if (b.sensitive && typeof SensitiveContextGate !== 'undefined' && !SensitiveContextGate.isUnlocked()) {
+              contentBox.appendChild(SensitiveContextGate.renderLockedBlock(b, () => this._renderDrawer()));
+              return;
             }
-          }
+            if (typeof PortalDocContent[b.id] === 'function') {
+              const items = PortalDocContent[b.id]();
+              const arr = Array.isArray(items) ? items : [items];
+              if (b.semiSensitive) {
+                const det = makeElement('details', {
+                  style: { background: 'rgba(15,23,42,0.7)', border: '1px solid #1e293b', borderRadius: '6px', padding: '8px 10px' }
+                }, [
+                  makeElement('summary', { style: { cursor: 'pointer', fontSize: '11.5px', fontWeight: '700', color: '#94a3b8' } }, `▸ ${b.semiSensitiveLabel || 'Additional Context'}`),
+                  ...arr.map(t => makeElement('p', { className: 'pt-reader-para', style: { marginTop: '8px' } }, String(t).replace(/\*\*/g, '')))
+                ]);
+                contentBox.appendChild(det);
+              } else {
+                arr.forEach(t => {
+                  contentBox.appendChild(makeElement('p', { className: 'pt-reader-para' }, String(t).replace(/\*\*/g, '')));
+                });
+              }
+            }
+          });
         });
-      });
-    } else {
-      contentBox.appendChild(makeElement('p', { className: 'pt-reader-para' }, p.publicSummary));
+      } else {
+        contentBox.appendChild(makeElement('p', { className: 'pt-reader-para' }, p.publicSummary));
+      }
+
+      if (p.calmNote) {
+        contentBox.appendChild(makeElement('div', {
+          style: { fontSize: '11.5px', color: '#94a3b8', background: '#09101e', border: '1px solid #1e293b', borderRadius: '6px', padding: '8px 10px', lineHeight: '1.45' }
+        }, `💡 ${p.calmNote}`));
+      }
+
+      const subNodes = PortalData.getSubNodes(p.id);
+      const quickSubs = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px' } }, [
+        makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10px', color: '#38bdf8' } }, `SUBCATEGORIES & LIVE TARGETS (${subNodes.length})`),
+        makeElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
+          subNodes.map(sub => makeElement('button', {
+            className: 'pt-btn',
+            style: { fontSize: '10.5px', padding: '4px 9px', borderColor: `${p.accent}55` },
+            onclick: () => this._launchSubNode(sub, p)
+          }, `${sub.label} ↗`))
+        )
+      ]);
+
+      const crossSection = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px', paddingTop: '6px', borderTop: '1px solid #1e293b' } }, [
+        makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10px', color: '#c084fc' } }, '🔗 CONNECTED PILLARS'),
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } },
+          (p.crossLinks || []).map(cl => makeElement('button', {
+            className: 'pt-btn',
+            style: { fontSize: '10.5px', padding: '4px 9px' },
+            onclick: () => this.selectPillar(cl.targetId)
+          }, `→ ${cl.label}`))
+        )
+      ]);
+
+      this.drawerBody.append(head, actions, contentBox, quickSubs, crossSection);
     }
-
-    if (p.calmNote) {
-      contentBox.appendChild(makeElement('div', {
-        style: { fontSize: '11.5px', color: '#94a3b8', background: '#09101e', border: '1px solid #1e293b', borderRadius: '6px', padding: '8px 10px', lineHeight: '1.45' }
-      }, `💡 ${p.calmNote}`));
-    }
-
-    const subNodes = PortalData.getSubNodes(p.id);
-    const quickSubs = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px' } }, [
-      makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10px', color: '#38bdf8' } }, `SUBCATEGORIES & LIVE TARGETS (${subNodes.length})`),
-      makeElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
-        subNodes.map(sub => makeElement('button', {
-          className: 'pt-btn',
-          style: { fontSize: '10.5px', padding: '4px 9px', borderColor: `${p.accent}55` },
-          onclick: () => this._launchSubNode(sub, p)
-        }, `${sub.label} ↗`))
-      )
-    ]);
-
-    const crossSection = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px', paddingTop: '6px', borderTop: '1px solid #1e293b' } }, [
-      makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10px', color: '#c084fc' } }, '🔗 CONNECTED PILLARS'),
-      makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } },
-        (p.crossLinks || []).map(cl => makeElement('button', {
-          className: 'pt-btn',
-          style: { fontSize: '10.5px', padding: '4px 9px' },
-          onclick: () => this.selectPillar(cl.targetId)
-        }, `→ ${cl.label}`))
-      )
-    ]);
-
-    this.drawerBody.append(head, actions, contentBox, quickSubs, crossSection);
-  }
-
   _renderLinksDrawer(p, stats) {
     const subNodes = PortalData.getSubNodes(p.id);
     const head = makeElement('div', {
@@ -1842,144 +1878,206 @@ class PortalConstellationStage {
   }
 
   async _renderCommentsDrawer(p) {
-    const threadId = `thread_Portal_frontpage_${p.id}`;
-    const adapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+      const threadId = `thread_Portal_frontpage_${p.id}`;
+      const adapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+      const isCloud = Boolean(adapter && !adapter.isLocalFallback);
 
-    const banner = makeElement('div', {
-      style: {
-        background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.35)',
-        borderRadius: '8px', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px'
-      }
-    }, [
-      makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [
-        makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '11px', color: '#34d399' } }, `💬 TETHERED THREAD • ${p.icon} ${p.name}`),
-        makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '9.5px', color: '#94a3b8' } }, adapter && !adapter.isLocalFallback ? '☁️ Supabase' : '💾 Local + Sync')
-      ]),
-      makeElement('button', {
-        className: 'pt-btn pt-btn-emerald',
-        style: { width: '100%', justifyContent: 'center', fontSize: '10.5px' },
+      const cloudBtn = makeElement('button', {
+        className: 'pt-btn',
+        style: { padding: '2px 8px', fontSize: '9.5px', color: isCloud ? '#34d399' : '#fbbf24', borderColor: isCloud ? '#10b98166' : '#f59e0b66' },
         onclick: () => {
-          this.close();
-          setTimeout(() => this.portalApp.startCommentOnAnythingMode(), 260);
+          if (typeof PortalModals !== 'undefined' && typeof PortalModals.openCloudSyncDialog === 'function') {
+            PortalModals.openCloudSyncDialog(() => this._renderDrawer());
+          }
         }
-      }, '🎯 Pick Any Element on Front Page to Comment')
-    ]);
+      }, isCloud ? '☁️ Supabase' : '☁️ Setup Cloud');
 
-    const listEl = makeElement('div', {
-      style: { flex: '1', minHeight: '140px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }
-    });
+      const banner = makeElement('div', {
+        style: {
+          background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.35)',
+          borderRadius: '8px', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px'
+        }
+      }, [
+        makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' } }, [
+          makeElement('strong', { style: { fontFamily: 'var(--pt-mono)', fontSize: '11px', color: '#34d399' } }, `💬 TETHERED THREAD • ${p.icon} ${p.name}`),
+          cloudBtn
+        ]),
+        makeElement('button', {
+          className: 'pt-btn pt-btn-emerald',
+          style: { width: '100%', justifyContent: 'center', fontSize: '10.5px' },
+          onclick: () => {
+            this.close();
+            setTimeout(() => this.portalApp.startCommentOnAnythingMode(), 260);
+          }
+        }, '🎯 Pick Any Element on Front Page to Comment')
+      ]);
 
-    const loadComments = async () => {
-      listEl.innerHTML = '';
-      let posts = [];
-      if (adapter) posts = await adapter.fetchComments(threadId);
-      let directives = [];
-      if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getNotesForBlock === 'function') {
-        directives = (await CadPlanItemNotes.getNotesForBlock('frontpage', p.id, 'Portal')).filter(n => n.status !== 'resolved');
-      }
-
-      if (posts.length === 0 && directives.length === 0) {
-        listEl.appendChild(makeElement('div', {
-          style: { padding: '20px 12px', textAlign: 'center', color: '#64748b', fontSize: '12px', fontStyle: 'italic', border: '1px dashed #1e293b', borderRadius: '8px' }
-        }, `No comments on "${p.name}" yet. Write one below—or click "Pick Any Element" to comment on any paragraph, card, or link.`));
-        return;
-      }
-
-      directives.forEach(d => {
-        listEl.appendChild(makeElement('div', {
-          style: { background: 'rgba(0, 242, 254, 0.06)', border: '1px solid rgba(0, 242, 254, 0.35)', borderLeft: '3px solid #00f2fe', borderRadius: '6px', padding: '8px 10px' }
-        }, [
-          makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#00f2fe', marginBottom: '3px' } }, [
-            makeElement('strong', {}, `📝 ${d.author || 'Author'} Directive`),
-            makeElement('span', { style: { color: '#64748b' } }, new Date(d.timestamp).toLocaleTimeString())
-          ]),
-          makeElement('div', { style: { fontSize: '12px', color: '#f1f5f9', lineHeight: '1.45' } }, d.text)
-        ]));
+      const listEl = makeElement('div', {
+        style: { flex: '1', minHeight: '140px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }
       });
 
-      posts.forEach(c => {
-        listEl.appendChild(makeElement('div', {
-          style: { background: 'rgba(255, 255, 255, 0.03)', border: '1px solid #1e293b', borderLeft: '3px solid #10b981', borderRadius: '6px', padding: '8px 10px' }
-        }, [
-          makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#94a3b8', marginBottom: '3px' } }, [
-            makeElement('strong', { style: { color: '#34d399' } }, c.author_name || 'Guest Reader'),
-            makeElement('span', {}, c.created_at ? new Date(c.created_at).toLocaleTimeString() : '')
-          ]),
-          makeElement('div', { style: { fontSize: '12px', color: '#f1f5f9', lineHeight: '1.45' } }, c.text)
-        ]));
-      });
-    };
+      const loadComments = async () => {
+        listEl.innerHTML = '';
+        let posts = [];
+        if (adapter) posts = await adapter.fetchComments(threadId);
 
-    const authorInput = makeElement('input', {
-      type: 'text', placeholder: 'Your name...',
-      value: localStorage.getItem('dr_comment_author') || 'Rob Brown',
-      style: {
-        background: '#050811', color: '#f8fafc', border: '1px solid #1e293b',
-        borderRadius: '6px', padding: '6px 10px', fontSize: '11.5px', outline: 'none'
-      }
-    });
+        let mockPosts = [];
+        if (typeof MockServerAPI !== 'undefined' && typeof MockServerAPI.getSharedInstance === 'function') {
+          const api = MockServerAPI.getSharedInstance();
+          const flatten = (arr, out = []) => {
+            (arr || []).forEach(n => {
+              if (n && !n.isDeleted) {
+                const u = api.db?.users?.find(x => x.id === n.userId);
+                out.push({
+                  id: n.id,
+                  author_name: u?.displayName || 'Rob Brown',
+                  text: n.text,
+                  created_at: n.timestamp
+                });
+              }
+              flatten(n?.children, out);
+            });
+            return out;
+          };
+          const tRes = await api.getThreadData(threadId);
+          const dRes = await api.getThreadData(`doc_Portal_frontpage_${p.id}`);
+          mockPosts = [...flatten(tRes?.comments), ...flatten(dRes?.comments)];
+        }
 
-    const composerArea = makeElement('textarea', {
-      id: 'pt-stage-comment-input',
-      placeholder: `Add a comment on ${p.name}...`,
-      style: {
-        width: '100%', minHeight: '72px', background: '#050811', color: '#f8fafc',
-        border: '1px solid #1e293b', borderRadius: '8px', padding: '8px 10px',
-        fontSize: '12px', lineHeight: '1.45', resize: 'vertical', outline: 'none'
-      }
-    });
-    const composerWrap = makeElement('div', { style: { position: 'relative' } }, [composerArea]);
-    if (typeof DictationWidget !== 'undefined' && typeof DictationWidget.attach === 'function') {
-      setTimeout(() => DictationWidget.attach(composerArea), 20);
-    }
-
-    const postBtn = makeElement('button', {
-      className: 'pt-btn pt-btn-emerald',
-      style: { flex: '1', justifyContent: 'center' },
-      onclick: async () => {
-        const txt = composerArea.value.trim();
-        if (!txt) return;
-        const authorName = authorInput.value.trim() || 'Guest Reader';
-        try { localStorage.setItem('dr_comment_author', authorName); } catch (e) {}
-        if (adapter) await adapter.postComment({ threadId, authorName, text: txt });
-        composerArea.value = '';
-        await loadComments();
-        this._renderSvg();
-        window.dispatchEvent(new CustomEvent('portal-comments-updated'));
-      }
-    }, '💬 Post Comment');
-
-    const directiveBtn = makeElement('button', {
-      className: 'pt-btn pt-btn-cyan',
-      title: 'Also save as an AI-compilable Living Directive in Luno',
-      onclick: async () => {
-        const txt = composerArea.value.trim();
-        if (!txt || typeof CadPlanItemNotes === 'undefined') return;
-        await CadPlanItemNotes.addNote('frontpage', p.id, txt, {
-          dossierId: 'Portal',
-          author: authorInput.value.trim() || 'Rob Brown',
-          blockPreview: p.publicSummary.slice(0, 140)
+        const seenIds = new Set();
+        const mergedPosts = [...posts, ...mockPosts].filter(item => {
+          if (!item) return false;
+          const k = item.id || `${item.author_name}:${item.text}`;
+          if (seenIds.has(k)) return false;
+          seenIds.add(k);
+          return true;
         });
-        composerArea.value = '';
-        await loadComments();
-        this._renderSvg();
-        window.dispatchEvent(new CustomEvent('portal-comments-updated'));
+
+        let directives = [];
+        if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getNotesForBlock === 'function') {
+          directives = (await CadPlanItemNotes.getNotesForBlock('frontpage', p.id, 'Portal')).filter(n => n.status !== 'resolved');
+        }
+
+        if (mergedPosts.length === 0 && directives.length === 0) {
+          listEl.appendChild(makeElement('div', {
+            style: { padding: '20px 12px', textAlign: 'center', color: '#64748b', fontSize: '12px', fontStyle: 'italic', border: '1px dashed #1e293b', borderRadius: '8px' }
+          }, `No comments on "${p.name}" yet. Write one below—or click "Pick Any Element" to comment on any paragraph, card, or link.`));
+          return;
+        }
+
+        directives.forEach(d => {
+          listEl.appendChild(makeElement('div', {
+            style: { background: 'rgba(0, 242, 254, 0.06)', border: '1px solid rgba(0, 242, 254, 0.35)', borderLeft: '3px solid #00f2fe', borderRadius: '6px', padding: '8px 10px' }
+          }, [
+            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#00f2fe', marginBottom: '3px' } }, [
+              makeElement('strong', {}, `📝 ${d.author || 'Author'} Directive`),
+              makeElement('span', { style: { color: '#64748b' } }, new Date(d.timestamp).toLocaleTimeString())
+            ]),
+            makeElement('div', { style: { fontSize: '12px', color: '#f1f5f9', lineHeight: '1.45' } }, d.text)
+          ]));
+        });
+
+        mergedPosts.forEach(c => {
+          listEl.appendChild(makeElement('div', {
+            style: { background: 'rgba(255, 255, 255, 0.03)', border: '1px solid #1e293b', borderLeft: '3px solid #10b981', borderRadius: '6px', padding: '8px 10px' }
+          }, [
+            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#94a3b8', marginBottom: '3px' } }, [
+              makeElement('strong', { style: { color: '#34d399' } }, c.author_name || 'Guest Reader'),
+              makeElement('span', {}, c.created_at ? new Date(c.created_at).toLocaleTimeString() : '')
+            ]),
+            makeElement('div', { style: { fontSize: '12px', color: '#f1f5f9', lineHeight: '1.45' } }, c.text)
+          ]));
+        });
+      };
+
+      const authorInput = makeElement('input', {
+        type: 'text', placeholder: 'Your name...',
+        value: localStorage.getItem('dr_comment_author') || 'Rob Brown',
+        style: {
+          background: '#050811', color: '#f8fafc', border: '1px solid #1e293b',
+          borderRadius: '6px', padding: '6px 10px', fontSize: '11.5px', outline: 'none'
+        }
+      });
+
+      const composerArea = makeElement('textarea', {
+        id: 'pt-stage-comment-input',
+        placeholder: `Add a comment on ${p.name}...`,
+        style: {
+          width: '100%', minHeight: '72px', background: '#050811', color: '#f8fafc',
+          border: '1px solid #1e293b', borderRadius: '8px', padding: '8px 10px',
+          fontSize: '12px', lineHeight: '1.45', resize: 'vertical', outline: 'none'
+        }
+      });
+      const composerWrap = makeElement('div', { style: { position: 'relative' } }, [composerArea]);
+      if (typeof DictationWidget !== 'undefined' && typeof DictationWidget.attach === 'function') {
+        setTimeout(() => DictationWidget.attach(composerArea), 20);
       }
-    }, '⚡ Pin Directive');
 
-    this.drawerBody.append(
-      banner,
-      listEl,
-      makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px', paddingTop: '8px', borderTop: '1px solid #1e293b' } }, [
-        authorInput,
-        composerWrap,
-        makeElement('div', { style: { display: 'flex', gap: '6px' } }, [postBtn, directiveBtn])
-      ])
-    );
+      const postBtn = makeElement('button', {
+        className: 'pt-btn pt-btn-emerald',
+        style: { flex: '1', justifyContent: 'center' },
+        onclick: async () => {
+          const txt = composerArea.value.trim();
+          if (!txt) return;
+          const authorName = authorInput.value.trim() || 'Guest Reader';
+          try { localStorage.setItem('dr_comment_author', authorName); } catch (e) {}
+          if (adapter && !adapter.isLocalFallback) {
+            await adapter.postComment({ threadId, authorName, text: txt });
+          } else if (typeof MockServerAPI !== 'undefined' && typeof MockServerAPI.getSharedInstance === 'function') {
+            const api = MockServerAPI.getSharedInstance();
+            const uRes = await api.getOrCreateUser(authorName);
+            await api.postComment({
+              parentId: null,
+              userId: uRes?.user?.id || 'u_rob',
+              text: txt,
+              threadId,
+              meta: {
+                dossierId: 'Portal',
+                pageId: 'frontpage',
+                blockId: p.id,
+                blockPreview: p.publicSummary.slice(0, 140)
+              }
+            });
+          } else if (adapter) {
+            await adapter.postComment({ threadId, authorName, text: txt });
+          }
+          composerArea.value = '';
+          await loadComments();
+          this._renderSvg();
+          window.dispatchEvent(new CustomEvent('portal-comments-updated'));
+        }
+      }, '💬 Post Comment');
 
-    await loadComments();
-  }
+      const directiveBtn = makeElement('button', {
+        className: 'pt-btn pt-btn-cyan',
+        title: 'Also save as an AI-compilable Living Directive in Luno',
+        onclick: async () => {
+          const txt = composerArea.value.trim();
+          if (!txt || typeof CadPlanItemNotes === 'undefined') return;
+          await CadPlanItemNotes.addNote('frontpage', p.id, txt, {
+            dossierId: 'Portal',
+            author: authorInput.value.trim() || 'Rob Brown',
+            blockPreview: p.publicSummary.slice(0, 140)
+          });
+          composerArea.value = '';
+          await loadComments();
+          this._renderSvg();
+          window.dispatchEvent(new CustomEvent('portal-comments-updated'));
+        }
+      }, '⚡ Pin Directive');
 
+      this.drawerBody.append(
+        banner,
+        listEl,
+        makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px', paddingTop: '8px', borderTop: '1px solid #1e293b' } }, [
+          authorInput,
+          composerWrap,
+          makeElement('div', { style: { display: 'flex', gap: '6px' } }, [postBtn, directiveBtn])
+        ])
+      );
+
+      await loadComments();
+    }
   async startDemo30s() {
     this.stopDemo30s();
     this.demoState = { running: true, paused: false, stepIdx: 0, timer: null };

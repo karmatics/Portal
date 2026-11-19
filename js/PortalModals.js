@@ -211,85 +211,94 @@ class PortalModals {
       dlg = this._makeDialogBox('🔑 Keys to the System — Visitor & AI Export Guide', 680, 520, body);
       return dlg;
     }
+
   static async openSummaryJsonDialog() {
-    const body = makeElement('div', {
-      style: { display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }
-    });
-
-    const statusBar = makeElement('div', {
-      style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', fontFamily: 'var(--pt-mono)', color: '#00f2fe', flexWrap: 'wrap', gap: '8px' }
-    }, [
-      makeElement('span', {}, '⚡ Scanning workspace manifests & summary modules...'),
-      makeElement('span', { style: { color: '#10b981' } }, 'JSON Generator Active')
-    ]);
-
-    const jsonBox = makeElement('textarea', {
-      spellcheck: 'false',
-      style: {
-        flex: '1',
-        minHeight: '320px',
-        width: '100%',
-        backgroundColor: '#04070d',
-        color: '#7ee787',
-        border: '1px solid #1e293b',
-        borderRadius: '8px',
-        padding: '12px',
-        fontFamily: 'var(--pt-mono)',
-        fontSize: '11.5px',
-        lineHeight: '1.5',
-        resize: 'vertical',
-        outline: 'none'
-      }
-    });
-    jsonBox.value = '// Scanning target files...';
-
-    const btnSaveDisk = makeElement('button', { className: 'pt-btn pt-btn-emerald' }, '💾 Save Portal/state/summaries.json');
-    const btnDownload = makeElement('button', { className: 'pt-btn' }, '⬇️ Download .json');
-    const btnCopy = makeElement('button', { className: 'pt-btn pt-btn-cyan' }, '📋 Copy JSON');
-
-    const footer = makeElement('div', {
-      style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }
-    }, [
-      makeElement('span', { style: { fontSize: '11px', color: '#94a3b8' } }, 'Reads live luno.json & Summaries modules across sibling apps.'),
-      makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [btnSaveDisk, btnDownload, btnCopy])
-    ]);
-
-    body.append(statusBar, jsonBox, footer);
-    this._makeDialogBox('⚙️ Live Summary JSON Generator', 760, 560, body);
-
-    const includeSensitive = typeof SensitiveContextGate !== 'undefined' && SensitiveContextGate.isUnlocked();
-    const result = await PortalSummaryEngine.generateSummaries(null, { includeSensitive });
-    const formatted = JSON.stringify(result, null, 2);
-    jsonBox.value = formatted;
-
-    const okCount = result.scannedFiles.filter(f => f.fetched).length;
-    statusBar.firstChild.textContent = `✓ Scanned ${result.scannedFileCount} target files (${okCount} live reads across ${result.projectCount} projects)`;
-
-    btnCopy.onclick = () => {
-      navigator.clipboard?.writeText(jsonBox.value).then(() => {
-        btnCopy.textContent = '✓ Copied!';
-        setTimeout(() => { btnCopy.textContent = '📋 Copy JSON'; }, 1800);
+      const body = makeElement('div', {
+        style: { display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }
       });
-    };
 
-    btnDownload.onclick = () => {
-      const blob = new Blob([jsonBox.value], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = makeElement('a', { href: url, download: 'summaries.json' });
-      a.click();
-      URL.revokeObjectURL(url);
-    };
+      const statusBar = makeElement('div', {
+        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', fontFamily: 'var(--pt-mono)', color: '#00f2fe', flexWrap: 'wrap', gap: '8px' }
+      }, [
+        makeElement('span', {}, '⚡ Scanning workspace manifests & summary modules...'),
+        makeElement('span', { style: { color: '#10b981' } }, 'JSON + llms.txt Active')
+      ]);
 
-    btnSaveDisk.onclick = async () => {
-      const r = await PortalSummaryEngine.saveSummariesToWorkspace(jsonBox.value);
-      if (r && r.success) {
-        alert('✓ Saved live output to Portal/state/summaries.json!');
-      } else {
-        alert(`Notice: Could not write to local server (${r?.error || 'static mode'}). Use Download .json or Copy JSON instead.`);
-      }
-    };
-  }
+      const jsonBox = makeElement('textarea', {
+        spellcheck: 'false',
+        style: {
+          flex: '1',
+          minHeight: '320px',
+          width: '100%',
+          backgroundColor: '#04070d',
+          color: '#7ee787',
+          border: '1px solid #1e293b',
+          borderRadius: '8px',
+          padding: '12px',
+          fontFamily: 'var(--pt-mono)',
+          fontSize: '11.5px',
+          lineHeight: '1.5',
+          resize: 'vertical',
+          outline: 'none'
+        }
+      });
+      jsonBox.value = '// Scanning target files...';
 
+      const btnSaveDisk = makeElement('button', { className: 'pt-btn pt-btn-emerald' }, '💾 Save summaries.json');
+      const btnSaveLlms = makeElement('button', { className: 'pt-btn pt-btn-purple' }, '🤖 Save Portal/llms.txt');
+      const btnDownload = makeElement('button', { className: 'pt-btn' }, '⬇️ Download .json');
+      const btnCopy = makeElement('button', { className: 'pt-btn pt-btn-cyan' }, '📋 Copy JSON');
+
+      const footer = makeElement('div', {
+        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }
+      }, [
+        makeElement('span', { style: { fontSize: '11px', color: '#94a3b8' } }, 'Generates summaries.json & future-proof llms.txt index.'),
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [btnSaveDisk, btnSaveLlms, btnDownload, btnCopy])
+      ]);
+
+      body.append(statusBar, jsonBox, footer);
+      this._makeDialogBox('⚙️ Live Summary JSON & llms.txt Generator', 780, 560, body);
+
+      const includeSensitive = typeof SensitiveContextGate !== 'undefined' && SensitiveContextGate.isUnlocked();
+      const result = await PortalSummaryEngine.generateSummaries(null, { includeSensitive });
+      const formatted = JSON.stringify(result, null, 2);
+      jsonBox.value = formatted;
+
+      const okCount = result.scannedFiles.filter(f => f.fetched).length;
+      statusBar.firstChild.textContent = `✓ Scanned ${result.scannedFileCount} target files (${okCount} live reads across ${result.projectCount} projects)`;
+
+      btnCopy.onclick = () => {
+        navigator.clipboard?.writeText(jsonBox.value).then(() => {
+          btnCopy.textContent = '✓ Copied!';
+          setTimeout(() => { btnCopy.textContent = '📋 Copy JSON'; }, 1800);
+        });
+      };
+
+      btnDownload.onclick = () => {
+        const blob = new Blob([jsonBox.value], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = makeElement('a', { href: url, download: 'summaries.json' });
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      btnSaveDisk.onclick = async () => {
+        const r = await PortalSummaryEngine.saveSummariesToWorkspace(jsonBox.value);
+        if (r && r.success) alert('✓ Saved live output to Portal/state/summaries.json!');
+        else alert(`Notice: Could not write to local server (${r?.error || 'static mode'}). Use Download .json or Copy JSON instead.`);
+      };
+
+      btnSaveLlms.onclick = async () => {
+        if (typeof PortalPromptCart === 'undefined') return;
+        const llms = PortalPromptCart.buildLlmsTxt();
+        const r = await PortalSummaryEngine.saveLlmsTxtToWorkspace(llms);
+        if (r && r.success) alert('✓ Saved live machine index to Portal/llms.txt!');
+        else {
+          navigator.clipboard?.writeText(llms);
+          alert('✓ Copied llms.txt to clipboard (static mode).');
+        }
+      };
+    }
   static openGuidedTourDialog(portalApp) {
       let step = 0;
       const steps = [
@@ -387,6 +396,271 @@ class PortalModals {
       wrap.append(stepHost, navFooter);
       const dlg = this._makeDialogBox('✨ System Overview — Rob Brown’s Living Portal', 660, 430, wrap);
       renderStep();
+      return dlg;
+    }
+
+  static async openContactDialog(portalApp) {
+      const adapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+      const threadId = 'thread_Portal_contact_inbox';
+      const savedEmail = (() => {
+        try { return localStorage.getItem('pt_public_email') || ''; } catch (e) { return ''; }
+      })();
+
+      const wrap = makeElement('div', {
+        style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '4px', height: '100%' }
+      });
+
+      const accountabilityCard = makeElement('div', {
+        style: {
+          background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.4)',
+          borderLeft: '4px solid #10b981', borderRadius: '8px', padding: '12px 14px'
+        }
+      }, [
+        makeElement('strong', { style: { color: '#34d399', fontSize: '13px', display: 'block', marginBottom: '4px' } }, '✉️ Open Door: Available & Responding (Nov 2026)'),
+        makeElement('div', { style: { fontSize: '12.5px', color: '#e2e8f0', lineHeight: '1.55' } },
+          'I avoided overwhelming mail and paperwork during an acute breakdown in the past—I am stabilized in Chico now and will not let that happen again. Counsel, family, collaborators, and anyone needing to reach me can message me right here or via the details below.'
+        )
+      ]);
+
+      const stellaCard = makeElement('div', {
+        style: {
+          background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.4)',
+          borderLeft: '4px solid #f59e0b', borderRadius: '8px', padding: '11px 14px'
+        }
+      }, [
+        makeElement('strong', { style: { color: '#fbbf24', fontSize: '12.5px', display: 'block', marginBottom: '3px' } }, '💛 Note for Stella'),
+        makeElement('div', { style: { fontSize: '12.5px', color: '#fef3c7', lineHeight: '1.5' } },
+          'Stella — if you ever come across this page, your dad loves you, is safe and settled in Chico, and wants to hear from you anytime. You can leave a message right below.'
+        )
+      ]);
+
+      const emailDisplay = makeElement('span', { style: { color: '#00f2fe', fontFamily: 'var(--pt-mono)', fontSize: '11.5px' } },
+        savedEmail ? savedEmail : 'Not set yet (click Configure to set your public contact email)'
+      );
+
+      const channelsRow = makeElement('div', {
+        style: {
+          background: '#070b14', border: '1px solid #1e293b', borderRadius: '8px',
+          padding: '9px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'
+        }
+      }, [
+        makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '2px' } }, [
+          makeElement('span', { style: { fontFamily: 'var(--pt-mono)', fontSize: '10px', color: '#94a3b8' } }, 'PUBLIC CONTACT / GITHUB'),
+          makeElement('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' } }, [
+            emailDisplay,
+            makeElement('a', { href: 'https://github.com/karmatics', target: '_blank', rel: 'noopener noreferrer', style: { color: '#38bdf8', fontFamily: 'var(--pt-mono)', fontSize: '11px' } }, 'github.com/karmatics ↗')
+          ])
+        ]),
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+          makeElement('button', {
+            className: 'pt-btn',
+            style: { fontSize: '10.5px', padding: '4px 9px' },
+            onclick: () => {
+              const val = prompt('Enter public email or preferred contact text for visitors/counsel:', savedEmail);
+              if (val !== null) {
+                try { localStorage.setItem('pt_public_email', val.trim()); } catch (e) {}
+                emailDisplay.textContent = val.trim() || 'Not set yet';
+              }
+            }
+          }, '⚙️ Set Email'),
+          makeElement('button', {
+            className: 'pt-btn pt-btn-cyan',
+            style: { fontSize: '10.5px', padding: '4px 9px' },
+            onclick: () => PortalModals.openCloudSyncDialog(() => loadMsgs())
+          }, adapter && !adapter.isLocalFallback ? '☁️ Cloud Active' : '☁️ Setup Cloud DB')
+        ])
+      ]);
+
+      const msgList = makeElement('div', {
+        style: { flex: '1', minHeight: '110px', maxHeight: '170px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }
+      });
+
+      const loadMsgs = async () => {
+        msgList.innerHTML = '';
+        const activeAdapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+        const posts = activeAdapter ? await activeAdapter.fetchComments(threadId) : [];
+        if (!posts.length) {
+          msgList.appendChild(makeElement('div', { style: { color: '#64748b', fontSize: '11.5px', fontStyle: 'italic', padding: '12px', textAlign: 'center', border: '1px dashed #1e293b', borderRadius: '6px' } },
+            'No messages in inbox yet. Leave a note below (stored via Supabase / local fallback).'
+          ));
+          return;
+        }
+        posts.forEach(m => {
+          msgList.appendChild(makeElement('div', {
+            style: { background: '#070b14', border: '1px solid #1e293b', borderLeft: '3px solid #00f2fe', borderRadius: '6px', padding: '7px 10px' }
+          }, [
+            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#94a3b8', marginBottom: '2px' } }, [
+              makeElement('strong', { style: { color: '#00f2fe' } }, m.author_name || 'Visitor'),
+              makeElement('span', {}, m.created_at ? new Date(m.created_at).toLocaleString() : '')
+            ]),
+            makeElement('div', { style: { fontSize: '12px', color: '#f1f5f9', lineHeight: '1.45' } }, m.text)
+          ]));
+        });
+      };
+
+      const nameIn = makeElement('input', {
+        type: 'text', placeholder: 'Your name (e.g. Stella, Counsel, Family, Visitor)...',
+        style: { background: '#050810', color: '#f8fafc', border: '1px solid #1e293b', borderRadius: '6px', padding: '6px 10px', fontSize: '12px', outline: 'none' }
+      });
+      const textIn = makeElement('textarea', {
+        placeholder: 'Write a message for Rob...',
+        style: { minHeight: '64px', background: '#050810', color: '#f8fafc', border: '1px solid #1e293b', borderRadius: '6px', padding: '8px 10px', fontSize: '12px', resize: 'vertical', outline: 'none' }
+      });
+      const sendBtn = makeElement('button', {
+        className: 'pt-btn pt-btn-emerald',
+        style: { alignSelf: 'flex-end', padding: '6px 14px' },
+        onclick: async () => {
+          const txt = textIn.value.trim();
+          if (!txt) return;
+          const who = nameIn.value.trim() || 'Visitor';
+          const activeAdapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+          if (activeAdapter) await activeAdapter.postComment({ threadId, authorName: who, text: txt });
+          textIn.value = '';
+          await loadMsgs();
+          window.dispatchEvent(new CustomEvent('portal-comments-updated'));
+        }
+      }, '📨 Send Message');
+
+      wrap.append(accountabilityCard, stellaCard, channelsRow, msgList, nameIn, textIn, sendBtn);
+      this._makeDialogBox('✉️ Reach Rob • Open Contact & Note for Stella', 680, 620, wrap);
+      await loadMsgs();
+    }
+  static openCloudSyncDialog(onSaved = null) {
+      const adapter = typeof SupabaseCommentsAdapter !== 'undefined' ? new SupabaseCommentsAdapter() : null;
+      const curUrl = adapter?.supabaseUrl || '';
+      const curKey = adapter?.anonKey || '';
+
+      const wrap = makeElement('div', {
+        style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '4px', height: '100%' }
+      });
+
+      wrap.appendChild(makeElement('div', {
+        style: {
+          background: 'rgba(0, 242, 254, 0.08)', border: '1px solid rgba(0, 242, 254, 0.35)',
+          borderRadius: '8px', padding: '10px 12px', fontSize: '12px', color: '#cbd5e1', lineHeight: '1.5'
+        }
+      }, [
+        makeElement('strong', { style: { color: '#00f2fe', display: 'block', marginBottom: '3px' } }, '☁️ Free Cloud Comments & Contact Inbox (Supabase)'),
+        'Paste a free Supabase Project URL & public Anon Key to make Portal comments, Contact/Stella messages, and DocumentReader threads persist live across visitors on GitHub Pages.'
+      ]));
+
+      const urlInput = makeElement('input', {
+        type: 'text',
+        value: curUrl,
+        placeholder: 'https://your-project.supabase.co',
+        style: {
+          width: '100%', padding: '8px 10px', background: '#050810', color: '#00f2fe',
+          border: '1px solid #1e293b', borderRadius: '6px', fontFamily: 'var(--pt-mono)', fontSize: '11.5px', outline: 'none'
+        }
+      });
+
+      const keyInput = makeElement('input', {
+        type: 'password',
+        value: curKey,
+        placeholder: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+        style: {
+          width: '100%', padding: '8px 10px', background: '#050810', color: '#7ee787',
+          border: '1px solid #1e293b', borderRadius: '6px', fontFamily: 'var(--pt-mono)', fontSize: '11.5px', outline: 'none'
+        }
+      });
+
+      const statusLine = makeElement('div', {
+        style: {
+          padding: '8px 10px', background: '#050810', border: '1px solid #1e293b',
+          borderRadius: '6px', fontFamily: 'var(--pt-mono)', fontSize: '11px',
+          color: curUrl && curKey ? '#10b981' : '#f59e0b'
+        }
+      }, curUrl && curKey ? '● Cloud credentials configured.' : '○ Local browser storage mode active (works offline, local to this browser).');
+
+      let dlg = null;
+
+      const actionsRow = makeElement('div', {
+        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '6px' }
+      }, [
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+          makeElement('button', {
+            className: 'pt-btn',
+            onclick: () => {
+              if (typeof SupabaseCommentsAdapter !== 'undefined' && typeof SupabaseCommentsAdapter.getSqlSchema === 'function') {
+                navigator.clipboard?.writeText(SupabaseCommentsAdapter.getSqlSchema()).then(() => {
+                  statusLine.textContent = '✓ Copied PostgreSQL + RLS SQL schema to clipboard! Run it in your Supabase SQL Editor.';
+                  statusLine.style.color = '#00f2fe';
+                });
+              }
+            }
+          }, '📋 Copy SQL Schema'),
+          makeElement('button', {
+            className: 'pt-btn',
+            onclick: async () => {
+              const u = urlInput.value.trim().replace(/\/+$/, '');
+              const k = keyInput.value.trim();
+              if (!u || !k) {
+                statusLine.textContent = '❌ Enter both Supabase URL and Anon Key first.';
+                statusLine.style.color = '#f87171';
+                return;
+              }
+              statusLine.textContent = '⚡ Testing Supabase REST connection...';
+              statusLine.style.color = '#00f2fe';
+              try {
+                const res = await fetch(`${u}/rest/v1/comments?limit=1`, {
+                  headers: { 'apikey': k, 'Authorization': `Bearer ${k}` }
+                });
+                if (res.ok) {
+                  statusLine.textContent = '✅ Connected! comments table is online and readable.';
+                  statusLine.style.color = '#10b981';
+                } else {
+                  statusLine.textContent = `⚠️ Server responded HTTP ${res.status}. Verify table schema & anon key.`;
+                  statusLine.style.color = '#f59e0b';
+                }
+              } catch (e) {
+                statusLine.textContent = `❌ Network error: ${e.message}`;
+                statusLine.style.color = '#f87171';
+              }
+            }
+          }, '🔍 Test Ping')
+        ]),
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+          makeElement('button', {
+            className: 'pt-btn',
+            style: { color: '#f87171' },
+            onclick: () => {
+              if (typeof SupabaseCommentsAdapter !== 'undefined' && typeof SupabaseCommentsAdapter.configure === 'function') {
+                SupabaseCommentsAdapter.configure('', '');
+              }
+              urlInput.value = '';
+              keyInput.value = '';
+              statusLine.textContent = '○ Cleared cloud credentials (reverted to local mode).';
+              statusLine.style.color = '#94a3b8';
+              if (typeof onSaved === 'function') onSaved();
+            }
+          }, 'Clear'),
+          makeElement('button', {
+            className: 'pt-btn pt-btn-emerald',
+            onclick: () => {
+              if (typeof SupabaseCommentsAdapter !== 'undefined' && typeof SupabaseCommentsAdapter.configure === 'function') {
+                SupabaseCommentsAdapter.configure(urlInput.value, keyInput.value);
+              }
+              if (typeof onSaved === 'function') onSaved();
+              if (dlg) dlg.close();
+            }
+          }, '💾 Save & Activate')
+        ])
+      ]);
+
+      wrap.append(
+        makeElement('div', {}, [
+          makeElement('label', { style: { display: 'block', fontSize: '11px', color: '#94a3b8', fontWeight: 'bold', marginBottom: '4px' } }, '1. Supabase Project URL'),
+          urlInput
+        ]),
+        makeElement('div', {}, [
+          makeElement('label', { style: { display: 'block', fontSize: '11px', color: '#94a3b8', fontWeight: 'bold', marginBottom: '4px' } }, '2. Public Anon Key'),
+          keyInput
+        ]),
+        statusLine,
+        actionsRow
+      );
+
+      dlg = this._makeDialogBox('☁️ Cloud Comments & Inbox Setup (Supabase)', 620, 440, wrap);
       return dlg;
     }
 }

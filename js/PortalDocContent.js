@@ -1,165 +1,182 @@
 class PortalDocContent {
 
   static getMeta(pageId = null) {
-        const metas = {
-          spear_drawing: {
-            kicker: 'Chapter 1 • Tip of the Spear (Free Web App)',
-            title: '1. Kinetic Curve & Image Markup Studio (QuoraToys)',
-            subtitle: 'A modern, intuitive replacement for the 1980s Illustrator Pen tool—paste images, draw clean curves & arrows, and copy straight to clipboard.'
-          },
-          spear_economics: {
-            kicker: 'Chapter 2 • Tip of the Spear (Public Reading)',
-            title: '2. Economics of Automation & The Robot Dividend',
-            subtitle: 'Clear, accessible reading and interactive simulations showing how society thrives as AI and robotics scale.'
-          },
-          spear_accucad: {
-            kicker: 'Chapter 3 • Flagship Spec + Built-In 3D App',
-            title: '3. CadPlan Living Spec & AccuCAD 3D Workstation',
-            subtitle: 'Putting Rob’s AccuDraw background on the map: an executable CAD specification with the live 3D app and interactive labs built inside.'
-          },
-          luno: {
-            kicker: 'Chapter 4 • Platform Core',
-            title: '4. Luno Workspace & The HTML Container Protocol',
-            subtitle: 'The phone-first AI development cockpit and in-browser AST patching engine powering all projects.'
-          },
-          homesetup: {
-            kicker: 'Chapter 5 • Infrastructure & Speech',
-            title: '5. Home Setup, Port 8080 Fleet & Universal Dictation',
-            subtitle: 'Multi-node Mac/Ubuntu synchronization, zero-leak credential storage, and speech-to-text tools.'
-          },
-          career: {
-            kicker: 'Chapter 6 • Engineering & Patents',
-            title: '6. AccuDraw (US Patent #5,754,182) & Aardvark Heritage',
-            subtitle: 'Historical Bentley Systems archives, primary patent filings, and lightweight web-tool pedigree.'
-          },
-          financial: {
-            kicker: 'Chapter 7 • Economic Attribution',
-            title: '7. Financial Valuation Record & Independent Verification',
-            subtitle: 'Forensic $1.2B–$5.54B+ enterprise value counterfactuals contrasted transparently with personal reality.'
-          },
-          family: {
-            kicker: 'Chapter 8 • Personal Stability & Context',
-            title: '8. Family Situation, Stability (Nov 2026) & Protected Layer',
-            subtitle: 'Stabilized living overview, daughter documentation priorities, and gated sensitive family context.'
-          },
-          economics: {
-            kicker: 'Chapter 9 • Architecture Hub',
-            title: '9. Master Opus Router & Shared Library Hub',
-            subtitle: 'How the 4-Quadrant Opus and zero-copy Library tie every repository together.'
-          },
-          visitor_keys: {
-            kicker: 'Chapter 10 • Transparency & AI Export',
-            title: '10. Keys to the System: Using Export & Annotations With Any AI',
-            subtitle: 'Step-by-step tools for family, collaborators, researchers, and counsel to export, query, and verify.'
-          }
-        };
-        return metas[pageId] || {
-          kicker: 'Integrated Living Archive',
-          title: 'Rob Brown — Public Portal & Connected Dossiers',
-          subtitle: 'A unified, cross-referenced guide to live apps, engineering records, personal stability, and economic research.'
-        };
-      }
+          const metas = {
+            spear_drawing: {
+              kicker: 'Chapter 1 • Tip of the Spear (Free Web App)',
+              title: '1. Kinetic Curve & Image Markup Studio (QuoraToys)',
+              subtitle: 'A modern, intuitive replacement for the 1980s Illustrator Pen tool—paste images, draw clean curves & arrows, and copy straight to clipboard.'
+            },
+            spear_economics: {
+              kicker: 'Chapter 2 • Tip of the Spear (Public Reading)',
+              title: '2. Economics of Automation & The Robot Dividend',
+              subtitle: 'Clear, accessible reading and interactive simulations showing how society thrives as AI and robotics scale.'
+            },
+            spear_accucad: {
+              kicker: 'Chapter 3 • Flagship Spec + Built-In 3D App',
+              title: '3. CadPlan Living Spec & AccuCAD 3D Workstation',
+              subtitle: 'Putting Rob’s AccuDraw background on the map: an executable CAD specification with the live 3D app and interactive labs built inside.'
+            },
+            luno: {
+              kicker: 'Chapter 4 • Platform Core',
+              title: '4. Luno Workspace & The HTML Container Protocol',
+              subtitle: 'The phone-first AI development cockpit and in-browser AST patching engine powering all projects.'
+            },
+            homesetup: {
+              kicker: 'Chapter 5 • Infrastructure & Speech',
+              title: '5. Home Setup, Port 8080 Fleet & Universal Dictation',
+              subtitle: 'Multi-node Mac/Ubuntu synchronization, zero-leak credential storage, and speech-to-text tools.'
+            },
+            career: {
+              kicker: 'Chapter 6 • Engineering & Patents',
+              title: '6. AccuDraw (US Patent #5,754,182) & Aardvark Heritage',
+              subtitle: 'Historical Bentley Systems archives, primary patent filings, and lightweight web-tool pedigree.'
+            },
+            financial: {
+              kicker: 'Chapter 7 • Economic Attribution',
+              title: '7. Financial Valuation Record & Independent Verification',
+              subtitle: 'Forensic $1.2B–$5.54B+ enterprise value counterfactuals contrasted transparently with personal reality.'
+            },
+            family: {
+              kicker: 'Chapter 8 • Personal Stability & Context',
+              title: '8. Family Situation, Stability (Nov 2026) & Protected Layer',
+              subtitle: 'Stabilized living overview, daughter documentation priorities, and gated sensitive family context.'
+            },
+            economics: {
+              kicker: 'Chapter 9 • Architecture Hub',
+              title: '9. Master Opus Router & Shared Library Hub',
+              subtitle: 'How the 4-Quadrant Opus and zero-copy Library tie every repository together.'
+            },
+            visitor_keys: {
+              kicker: 'Chapter 10 • Transparency & AI Export',
+              title: '10. Keys to the System: Using Export & Annotations With Any AI',
+              subtitle: 'Step-by-step tools for family, collaborators, researchers, and counsel to export, query, and verify.'
+            },
+            wonderland_roadmap: {
+              kicker: 'Chapter 11 • Living Continuity & Master Plan',
+              title: '11. Wonderland Roadmap: Themes, Prompt Cart, GlowTunes & .GLB AccuDraw',
+              subtitle: 'Durable architectural roadmap stored inside the archive so any future thread can resume immediately.'
+            },
+            cad_modularization: {
+              kicker: 'Chapter 12 • Next-Thread Architectural Spec',
+              title: '12. Digital Twin Vision & Modularizing AccuCAD / Basic3D',
+              subtitle: 'How Portal serves as Rob’s free GitHub Pages Digital Twin, plus the exact blueprint for splitting accuCad into composable slices with an on-demand ThreeJSLoader / Basic3D hook.'
+            }
+          };
+          return metas[pageId] || {
+            kicker: 'Integrated Living Archive',
+            title: 'Rob Brown — Public Portal & Connected Dossiers',
+            subtitle: 'A unified, cross-referenced guide to live apps, engineering records, personal stability, and economic research.'
+          };
+        }
 
   static manifest() {
-        return [
-          {
-            section: 'spear_drawing',
-            partLabel: 'Tip of the Spear • New Initiative',
-            title: 'Freeform Curve Drawing Studio',
-            blocks: [
-              { id: 'p_doc_spear_drawing', type: 'p' }
-            ]
-          },
-          {
-            section: 'spear_economics',
-            partLabel: 'Tip of the Spear • Public Reading',
-            title: 'Economics of Automation & The Robot Dividend',
-            blocks: [
-              { id: 'p_doc_spear_economics', type: 'p' }
-            ]
-          },
-          {
-            section: 'spear_accucad',
-            partLabel: 'Live 3D Engineering',
-            title: 'AccuCAD 3D Workstation',
-            blocks: [
-              { id: 'p_doc_spear_accucad', type: 'p' }
-            ]
-          },
-          {
-            section: 'luno',
-            partLabel: 'Part 4 • Development Engine',
-            title: 'Luno Workspace & The HTML Container Protocol',
-            blocks: [
-              { id: 'p_doc_luno', type: 'p' },
-              { id: 'sidebar_doc_luno', type: 'sidebar', kicker: 'Core Capabilities', title: 'How Luno Powers Every Project' }
-            ]
-          },
-          {
-            section: 'homesetup',
-            partLabel: 'Part 5 • Infrastructure & Speech',
-            title: 'Home Setup, Port 8080 Fleet & Universal Dictation',
-            blocks: [
-              { id: 'p_doc_homesetup', type: 'p' },
-              { id: 'sidebar_doc_homesetup', type: 'sidebar', kicker: 'Fleet & Safety', title: 'Multi-Node Sync & Zero-Leak Secrets' }
-            ]
-          },
-          {
-            section: 'career',
-            partLabel: 'Part 6 • Engineering & Patents',
-            title: 'AccuDraw (US Patent #5,754,182) & Aardvark Heritage',
-            blocks: [
-              { id: 'p_doc_career', type: 'p' }
-            ]
-          },
-          {
-            section: 'financial',
-            partLabel: 'Part 7 • Economic Attribution',
-            title: 'Financial Valuation Record & Independent Verification',
-            blocks: [
-              { id: 'p_doc_financial', type: 'p' }
-            ]
-          },
-          {
-            section: 'family',
-            partLabel: 'Part 8 • Personal Stability & Court Context',
-            title: 'Family Situation, Stability (Nov 2026) & Protected Layer',
-            blocks: [
-              { id: 'p_doc_family_public', type: 'p' },
-              {
-                id: 'p_doc_family_jack_and_june',
-                type: 'p',
-                semiSensitive: true,
-                semiSensitiveLabel: 'Additional Context: Conversations with Jack & June 2026 Background (Expandable / AI Q&A)'
-              },
-              {
-                id: 'p_doc_family_poa',
-                type: 'p',
-                sensitive: true,
-                sensitiveLabel: 'Additional Family, Caregiving & Legal Context',
-                sensitiveSummary: 'Protected family, caregiving, and dispute records kept out of default view (enter access code to view).'
-              }
-            ]
-          },
-          {
-            section: 'economics',
-            partLabel: 'Part 9 • Architecture Hub',
-            title: 'Master Opus Router & Shared Library Hub',
-            blocks: [
-              { id: 'p_doc_economics', type: 'p' }
-            ]
-          },
-          {
-            section: 'visitor_keys',
-            partLabel: 'Part 10 • Transparency & AI Export',
-            title: 'Keys to the System: Using Export & Annotations With Any AI',
-            blocks: [
-              { id: 'p_doc_keys', type: 'p' },
-              { id: 'sidebar_doc_keys', type: 'sidebar', kicker: 'Visitor Guide', title: 'How Anyone Can Inspect, Export & Verify' }
-            ]
-          }
-        ];
-      }
+          return [
+            {
+              section: 'spear_drawing',
+              partLabel: 'Tip of the Spear • New Initiative',
+              title: 'Freeform Curve Drawing Studio',
+              blocks: [{ id: 'p_doc_spear_drawing', type: 'p' }]
+            },
+            {
+              section: 'spear_economics',
+              partLabel: 'Tip of the Spear • Public Reading',
+              title: 'Economics of Automation & The Robot Dividend',
+              blocks: [{ id: 'p_doc_spear_economics', type: 'p' }]
+            },
+            {
+              section: 'spear_accucad',
+              partLabel: 'Live 3D Engineering',
+              title: 'AccuCAD 3D Workstation',
+              blocks: [{ id: 'p_doc_spear_accucad', type: 'p' }]
+            },
+            {
+              section: 'luno',
+              partLabel: 'Part 4 • Development Engine',
+              title: 'Luno Workspace & The HTML Container Protocol',
+              blocks: [
+                { id: 'p_doc_luno', type: 'p' },
+                { id: 'sidebar_doc_luno', type: 'sidebar', kicker: 'Core Capabilities', title: 'How Luno Powers Every Project' }
+              ]
+            },
+            {
+              section: 'homesetup',
+              partLabel: 'Part 5 • Infrastructure & Speech',
+              title: 'Home Setup, Port 8080 Fleet & Universal Dictation',
+              blocks: [
+                { id: 'p_doc_homesetup', type: 'p' },
+                { id: 'sidebar_doc_homesetup', type: 'sidebar', kicker: 'Fleet & Safety', title: 'Multi-Node Sync & Zero-Leak Secrets' }
+              ]
+            },
+            {
+              section: 'career',
+              partLabel: 'Part 6 • Engineering & Patents',
+              title: 'AccuDraw (US Patent #5,754,182) & Aardvark Heritage',
+              blocks: [{ id: 'p_doc_career', type: 'p' }]
+            },
+            {
+              section: 'financial',
+              partLabel: 'Part 7 • Economic Attribution',
+              title: 'Financial Valuation Record & Independent Verification',
+              blocks: [{ id: 'p_doc_financial', type: 'p' }]
+            },
+            {
+              section: 'family',
+              partLabel: 'Part 8 • Personal Stability & Court Context',
+              title: 'Family Situation, Stability (Nov 2026) & Protected Layer',
+              blocks: [
+                { id: 'p_doc_family_public', type: 'p' },
+                {
+                  id: 'p_doc_family_jack_and_june',
+                  type: 'p',
+                  semiSensitive: true,
+                  semiSensitiveLabel: 'Additional Context: Conversations with Jack & June 2026 Background (Expandable / AI Q&A)'
+                },
+                {
+                  id: 'p_doc_family_poa',
+                  type: 'p',
+                  sensitive: true,
+                  sensitiveLabel: 'Additional Family, Caregiving & Legal Context',
+                  sensitiveSummary: 'Protected family, caregiving, and dispute records kept out of default view (enter access code to view).'
+                }
+              ]
+            },
+            {
+              section: 'economics',
+              partLabel: 'Part 9 • Architecture Hub',
+              title: 'Master Opus Router & Shared Library Hub',
+              blocks: [{ id: 'p_doc_economics', type: 'p' }]
+            },
+            {
+              section: 'visitor_keys',
+              partLabel: 'Part 10 • Transparency & AI Export',
+              title: 'Keys to the System: Using Export & Annotations With Any AI',
+              blocks: [
+                { id: 'p_doc_keys', type: 'p' },
+                { id: 'sidebar_doc_keys', type: 'sidebar', kicker: 'Visitor Guide', title: 'How Anyone Can Inspect, Export & Verify' }
+              ]
+            },
+            {
+              section: 'wonderland_roadmap',
+              partLabel: 'Part 11 • Master Continuity & Build Plan',
+              title: 'Wonderland Roadmap: Prompt Cart, Themes, GlowTunes & .GLB AccuDraw',
+              blocks: [
+                { id: 'p_doc_wonderland_roadmap', type: 'p' },
+                { id: 'sidebar_doc_wonderland_roadmap', type: 'sidebar', kicker: 'Next-Thread Handoff', title: 'Installed Modules & Assets' }
+              ]
+            },
+            {
+              section: 'cad_modularization',
+              partLabel: 'Part 12 • Next-Thread Handoff Spec',
+              title: 'Digital Twin Vision, Contact Accountability & AccuCAD Modularization',
+              blocks: [
+                { id: 'p_doc_digital_twin', type: 'p' },
+                { id: 'p_doc_accucad_split_spec', type: 'p' },
+                { id: 'sidebar_doc_next_thread_files', type: 'sidebar', kicker: 'Incoming Thread Briefing', title: 'What the Next Thread Must Bundle & Inspect' }
+              ]
+            }
+          ];
+        }
   static p_doc_luno() {
         const lunoUrl = PortalData.resolveAppUrl('Luno');
         return [
@@ -267,6 +284,49 @@ class PortalDocContent {
         "Specifically, Jack rejects the independent AI and Google Search valuations estimating Rob's past Bentley Systems work generated billions in enterprise value, claiming he could make an AI say that about anyone. Rob specifically structured those queries blind (without naming himself) to rule out sycophancy, and built this entire Luno/CadPlan AI-orchestration system himself—so he knows how to prevent AI flattery. Keeping this context tucked into the expandable/AI-readable layer prevents unnecessary front-page friction while ensuring that if Jack, Don, Stella's mother's counsel, or an AI mediating these discussions asks questions, the reasoning is clear and complete."
       ];
     }
+
+  static p_doc_wonderland_roadmap() {
+      return [
+        "**Implemented in Portal v1.4 (Nov 2026):** (1) **Choose Your Doorway** (`PortalDoorways.js`) tailored for Stella, Family/Counsel, CAD/Tech, and General Visitors; (2) Full-width expandable **Spatial Constellation SVG** (`PortalConstellationStage.js`) with Orbit & Expand-All modes, Split Frame previews, tethered comments, and a 30-second tour; (3) **5 Saved Atmospheric Themes** (`PortalThemeStudio.js`); (4) **Comment-Aware AI Prompt Cart** (`PortalPromptCart.js`) + `llms.txt` index + deep-link SPA routing (`#app/` & `#composed`); (5) **Modular `accuCad` Slices (`AccuCadSlices.js`) + Opt-In `ThreeJSLoader.loadAccuDraw()` & `Basic3D` Hook**, now powering the **`.GLB` 3D Showroom + Real AccuDraw** (`PortalGlbShowroom.js`) with `ferrari.glb`, `entrega-1.0-dremel.glb`, smooth Orbit+Move dragging, `T/F/S/V` planes, and floating HUD toggle.",
+        "**Next Queue Phase A — GlowTunes Direct Deep-Link (`AardvarkPlaylist`):** Add `?mode=glowtunes` / playlist preset URL parameters so Portal's GlowTunes showcase launches straight into Rob's falling-note piano-roll visualizer (`pianoSongs.txt` / `robsMixTape.txt`).",
+        "**Next Queue Phase B — `CadPlan` Chapter Embeds & Unified Comments:** Swap remaining `CadPlan` inline 3D chapter components onto `AccuCadSlices` / `ThreeJSLoader.loadAccuDraw()`, unify `Comments/ServerAPI` with `SupabaseCommentsAdapter`, and optionally host larger `.glb` assemblies in a dedicated `Models3D` GitHub Pages repo."
+      ];
+    }
+  static sidebar_doc_wonderland_roadmap() {
+        return [
+          "Continuity File: `Portal/docs/WonderlandRoadmap.md`\n" +
+          "Key Modules Added in Phase 1:\n" +
+          "• `Portal/js/PortalThemeStudio.js` (`pt_theme_studio_v1`)\n" +
+          "• `Portal/js/PortalPromptCart.js` (`pt_prompt_cart_v1`)\n" +
+          "• `Portal/js/PortalAppArcade.js` (inline embed theater + GlowTunes spotlight)"
+        ];
+      }
+
+  static p_doc_digital_twin() {
+        return [
+          "**The Digital Twin Vision:** `Portal` is designed to be a complete, living digital twin of Rob Brown—sitting somewhere between a resume, an interactive engineering portfolio, a personal blog, and an AI-native knowledge base. Everything runs **100% free on GitHub Pages**, uses **free AI** (visitors copy token-budgeted prompts into ChatGPT, Claude, or Gemini), uses **free YouTube** for walkthroughs and GlowTunes, and supports **free open commenting** (`SupabaseCommentsAdapter` + in-situ Aardvark notes).",
+          "**Accountability, Legal Contact & For Stella:** During an acute breakdown and housing crisis in early 2026, executive dysfunction and avoidance led Rob to leave legal mail unopened. That period is over: as of November 2026, Rob is stabilized in Chico, actively addressing every obligation, and using Portal's **Contact & Accountability Doorway** (`✉️ Contact`) so counsel, family, collaborators, and especially his 12-year-old daughter **Stella** know exactly how to reach him and can leave a direct note anytime.",
+          "**Empowering Others ('I Could Do This for Myself'):** Every part of Portal is structured cleanly in plain JavaScript/HTML modules so anyone watching a YouTube walkthrough can see how to build their own living portal—combining their story, interactive maps, live 3D/creative work, and a token-counted Prompt Cart."
+        ];
+      }
+
+  static p_doc_accucad_split_spec() {
+      return [
+        "**Live Now — Real `accuCad` Slices Without Reinventing AccuDraw:** Instead of duplicating AccuDraw in separate apps, `accuCad/js/AccuCadSlices.js` cleanly splits `accuCad` into composable slices (`compass`, `logic`, `snapping`, `keyboard`, `drawing`) that mount onto any `ThreeJSLoader` scene via `AccuCadSlices.mountOnThreeJSLoader()`.",
+        "**1. Lean Opt-In Hook in `Library/ThreeJSLoader.js` & `Basic3D`:** `Basic3D` stays an ultra-clean starter template and `ThreeJSLoader.js` carries zero runtime bloat by default—exposing only an on-demand `threeApp.loadAccuDraw(options)` method.",
+        "**2. Authentic `.GLB` Showroom Integration:** `PortalGlbShowroom.js` mounts the real `accuCad` `AccuDraw` (`Squircle3D`, `ArcSquircleCalc`, pulsing axis ticks, Mini-Jack, `AccuDrawLogic`, and optional floating `AccuDrawUi` HUD) onto the HDR `.GLB` showroom for `ferrari.glb`, `entrega-1.0-dremel.glb`, and any user-dropped `.glb` model."
+      ];
+    }
+  static sidebar_doc_next_thread_files() {
+        return [
+          "Next-Thread Bundle Checklist (When Starting the CAD Modularization Thread):\n" +
+          "• Bundle `Basic3D` (inspect template + where a minimal optional 'Load AccuDraw' button belongs)\n" +
+          "• Bundle `accuCad` (`AccuDraw.js`, `BaseController.js`, `ViewManipulator.js`, `ModelLoader.js`, `TentativePointHandler.js`)\n" +
+          "• Bundle `CadPlan` (to embed individual composable slices inside chapters)\n" +
+          "• Bundle `Library/ThreeJSLoader.js` (to add only a tiny non-bloating lazy-plugin hook)\n" +
+          "• Bundle `Portal` (`PortalGlbShowroom.js` to swap onto the real modular `accuCad` slices)"
+        ];
+      }
 }
 
 globalThis.PortalDocContent = PortalDocContent;

@@ -174,6 +174,23 @@ class PortalSummaryEngine {
       return { success: false, error: e.message };
     }
   }
+
+  static async saveLlmsTxtToWorkspace(llmsText) {
+      try {
+        const res = await fetch('/api/save?project=Portal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            project: 'Portal',
+            files: [{ filePath: 'llms.txt', content: llmsText, action: 'direct' }]
+          })
+        });
+        if (!res.ok) return { success: false, error: `HTTP ${res.status}` };
+        return await res.json();
+      } catch (e) {
+        return { success: false, error: e.message };
+      }
+    }
 }
 
 globalThis.PortalSummaryEngine = PortalSummaryEngine;

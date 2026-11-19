@@ -349,21 +349,21 @@ class PortalData {
         ],
         cadplan_spec: [
           { id: 'cp_main', label: 'CadPlan Spec + 3D', sub: '13-chapter live blueprint', url: u('CadPlan'), kind: 'app' },
-          { id: 'cp_phil', label: 'AccuDraw Philosophy', sub: 'Direction cosines & locks', url: u('CadPlan', '#philosophy'), kind: 'doc' },
+          { id: 'cp_glb', label: '.GLB 3D + AccuDraw', sub: 'Move Ferrari & .glb cars', action: 'launch_glb', kind: 'app' },
           { id: 'cp_cadcraft', label: 'CADCraft Blueprint', sub: 'Rust/Wasm clone integration', url: u('CadPlan', '#cadcraft'), kind: 'doc' },
           { id: 'cp_demos', label: 'Interactive 3D Labs', sub: 'Squircle & tentative snap', url: u('CadPlan', '#demos'), kind: 'app' }
         ],
         accucad_live: [
+          { id: 'ac_glb', label: '.GLB 3D + AccuDraw', sub: 'Move Ferrari & .glb cars', action: 'launch_glb', kind: 'app' },
           { id: 'ac_app', label: 'AccuCAD 3D App', sub: 'Three.js WebGL workstation', url: u('accuCad'), kind: 'app' },
           { id: 'tc_app', label: 'TouchController P2P', sub: 'Mobile remote CAD pad', url: u('TouchController'), kind: 'app' },
-          { id: 'cp_audit', label: 'AccuCAD Code Audit', sub: 'Agent reference code', url: u('CadPlan', '#accucad'), kind: 'doc' },
           { id: 'compass_sub', label: 'Squircle Compass Lab', sub: 'Standalone 8-arc morph', url: sub('Luno/CompassApp/index.html'), kind: 'app' }
         ],
         career: [
           { id: 'ad_archive', label: '30-Year Archive', sub: 'US Patent #5,754,182', url: u('accudraw'), kind: 'doc' },
           { id: 'ad_articles', label: '1995–96 Reprints', sub: 'MicroStation Manager', url: u('accudraw', '#articles'), kind: 'doc' },
           { id: 'cp_origins', label: 'SmartLine Origins', sub: '48/50 State DOT standard', url: u('CadPlan', '#origins'), kind: 'doc' },
-          { id: 'pt_ch_career', label: 'Portal Chapter 6', sub: 'AccuDraw & Aardvark record', docPageId: 'career', kind: 'chapter' }
+          { id: 'glowtunes_rel', label: 'GlowTunes (Aardvark)', sub: 'Falling-note music visualizer', url: u('AardvarkPlaylist'), kind: 'app' }
         ],
         luno: [
           { id: 'luno_app', label: 'Luno Cockpit', sub: 'Outbox, Inbox & AST patcher', url: u('Luno'), kind: 'app' },
@@ -385,7 +385,7 @@ class PortalData {
         ],
         curve_drawing_spear: [
           { id: 'qt_app', label: 'Kinetic Curve App', sub: '32px tether & Ctrl+V', url: u('QuoraToys'), kind: 'app' },
-          { id: 'qt_ann', label: 'Vector Annotations', sub: 'Callouts & arrow engine', url: u('QuoraToys', '#annotation'), kind: 'doc' },
+          { id: 'glowtunes_app', label: 'GlowTunes Visualizer', sub: 'Falling-note piano & YouTube', url: u('AardvarkPlaylist'), kind: 'app' },
           { id: 'qt_studio', label: 'Image Comparator', sub: 'Spot-the-difference tool', url: u('QuoraToys', '#studio'), kind: 'app' },
           { id: 'pt_ch_curve', label: 'Portal Chapter 1', sub: 'Modify easily via Luno', docPageId: 'spear_drawing', kind: 'chapter' }
         ],

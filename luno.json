@@ -1,7 +1,7 @@
 {
   "name": "Portal",
-  "version": "1.1.0",
-  "description": "Public Front Page, Expandable Spatial Constellation SVG, Comment-on-Anything Engine & Living Archive for Rob Brown's Projects",
+  "version": "1.4.0",
+  "description": "Public Front Page, Tailored Visitor Doorways, Expandable Spatial Constellation SVG, Prompt Cart Token Estimator, Themes Studio, Apps Wonderland, .GLB + Real AccuDraw Slices Showroom & Living Archive",
   "type": "luno-web-app",
   "mainClass": "Portal",
   "entrypoint": {
@@ -13,7 +13,15 @@
     "js/PortalData.js",
     "js/PortalSummaryEngine.js",
     "js/PortalDocContent.js",
+    "js/PortalContentExtractor.js",
+    "js/PortalPromptBuilder.js",
     "js/PortalModals.js",
+    "js/PortalThemeStudio.js",
+    "js/PortalPromptCart.js",
+    "js/PortalDoorways.js",
+    "js/PortalGlbShowroom.js",
+    "js/PortalAppArcade.js",
+    "js/PortalPresenterMode.js",
     "js/PortalConstellationStage.js",
     "Portal.js"
   ],
@@ -23,12 +31,15 @@
     "GlowingTooltip.js",
     "DictationWidget.js",
     "SidePanel.js",
+    "CommunityOracle.js",
     "SupabaseCommentsAdapter.js",
     "CadPlanDataRegistry.js",
     "CadPlanItemNotes.js",
     "CadPlanDocumentEditor.js",
     "CadPlanAardvark.js",
     "SensitiveContextGate.js",
+    "PartialDocumentEngine.js",
+    "UniversalCommentsOverlay.js",
     "DocumentReader.js"
   ],
   "styles": [
@@ -39,14 +50,39 @@
       "Portal/Portal.js",
       "Portal/js/PortalData.js",
       "Portal/js/PortalModals.js",
+      "Portal/js/PortalThemeStudio.js",
+      "Portal/js/PortalPromptCart.js",
+      "Portal/js/PortalDoorways.js",
+      "Portal/js/PortalGlbShowroom.js",
+      "Portal/js/PortalAppArcade.js",
+      "Portal/js/PortalPresenterMode.js",
       "Portal/js/PortalConstellationStage.js",
       "Portal/portal.css",
       "Portal/luno.json"
     ],
+    "showroom-3d": [
+      "Portal/luno.json",
+      "Portal/js/PortalGlbShowroom.js",
+      "Portal/js/PortalAppArcade.js",
+      "Portal/assets/models/models.json",
+      "Portal/Portal.js"
+    ],
+    "doorways-and-cart": [
+      "Portal/luno.json",
+      "Portal/Portal.js",
+      "Portal/js/PortalData.js",
+      "Portal/js/PortalDoorways.js",
+      "Portal/js/PortalPromptCart.js",
+      "Portal/js/PortalContentExtractor.js",
+      "Portal/js/PortalPromptBuilder.js",
+      "Portal/js/PortalModals.js",
+      "Portal/portal.css"
+    ],
     "summary-engine": [
       "Portal/js/PortalSummaryEngine.js",
       "Portal/js/PortalData.js",
-      "Portal/state/summaries.json"
+      "Portal/state/summaries.json",
+      "Portal/docs/WonderlandRoadmap.md"
     ],
     "doc-integration": [
       "Portal/js/PortalDocContent.js",
@@ -54,5 +90,12 @@
       "Library/DocumentReader.js",
       "Library/SensitiveContextGate.js"
     ]
+  },
+  "visibilitySetDescriptions": {
+    "frontpage-core": "Portal front page, doorways, themes, arcade, .GLB showroom & spatial SVG map",
+    "showroom-3d": "Direct-mount .GLB 3D Showroom + AccuDraw slices & App Arcade",
+    "doorways-and-cart": "Tailored doorways, AI Prompt Cart, ContentExtractor & Deep Block Tree",
+    "summary-engine": "Live summary JSON scanner, summaries.json & WonderlandRoadmap",
+    "doc-integration": "Portal integrated 12-chapter DocumentReader & SensitiveContextGate"
   }
 }

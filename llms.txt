@@ -1,0 +1,21 @@
+# Rob Brown — Living Portal & Digital Twin (llms.txt)
+> Public front door to Rob Brown's career/patent archive (US Patent #5,754,182 AccuDraw & SmartLine), family/stability record, post-labor economics writing, and live interactive software—all hosted on GitHub Pages.
+
+## Core Documents & Dossiers
+- [Portal Front Page & Spatial Map](https://karmatics.github.io/Portal/index.html): Interactive SVG map, Prompt Cart with token estimator, 5 themes, Apps Wonderland, and Contact/Stella doorway.
+- [Situation Dossier](https://karmatics.github.io/situation/index.html): Stabilized Nov 2026 living record, Chico housing, Stella custody context, and executive-function support.
+- [Financial Valuation Record](https://karmatics.github.io/ValuationOfAccudraw/index.html): $1.2B–$5.54B+ counterfactual enterprise value attribution for AccuDraw & SmartLine.
+- [Master Opus](https://karmatics.github.io/Opus/index.html): 4-quadrant living router and 4-turn blind search verification stepper.
+- [HomeSetup](https://karmatics.github.io/HomeSetup/index.html): Multi-node Port 8080 fleet, universal dictation, and thread continuity ledger.
+- [Economics of Automation](https://karmatics.github.io/EconomicsOfAutomation/index.html): Colony of 100,000 visual essay and Robot Dividend simulator.
+
+## Interactive Apps & CAD / 3D
+- [CadPlan Living Spec + 3D](https://karmatics.github.io/CadPlan/index.html): Executable 13-chapter AccuDraw specification for open-source AutoCAD & MicroStation clones.
+- [AccuCAD 3D Workstation](https://karmatics.github.io/accuCad/index.html): Live Three.js WebGL 3D drafting workstation.
+- [GlowTunes (AardvarkPlaylist)](https://karmatics.github.io/AardvarkPlaylist/index.html): YouTube playlist player & falling-note piano visualizer.
+- [Kinetic Curve & Markup Studio](https://karmatics.github.io/QuoraToys/index.html): 32px kinetic tether social-media image markup tool.
+- [Luno Workspace](https://karmatics.github.io/Luno/index.html): Client-side HTML Container AST editor & multi-repo GitHub Pages deployer.
+
+## 3D Models (.glb)
+- [Ferrari (.glb)](https://karmatics.github.io/Portal/assets/models/ferrari.glb)
+- [Dremel Tool (.glb)](https://karmatics.github.io/Portal/assets/models/entrega-1.0-dremel.glb)

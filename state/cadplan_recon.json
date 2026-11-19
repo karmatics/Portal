@@ -1,0 +1,1920 @@
+{
+  "timestamp": "2026-11-19T06:12:06.425Z",
+  "workspaceRoot": "/Users/rob/source/LunoProjects",
+  "CadPlan": {
+    "project": "CadPlan",
+    "fileCount": 106,
+    "totalBytes": 2646630,
+    "textBytes": 1244604,
+    "estTextTokens": 311151,
+    "estAllTokens": 661658,
+    "byTopFolder": {
+      "assets": {
+        "count": 1,
+        "bytes": 1397783,
+        "estTokens": 349446
+      },
+      "js": {
+        "count": 74,
+        "bytes": 888199,
+        "estTokens": 222056
+      },
+      "content": {
+        "count": 14,
+        "bytes": 252921,
+        "estTokens": 63232
+      },
+      "(root)": {
+        "count": 11,
+        "bytes": 79200,
+        "estTokens": 19801
+      },
+      "src": {
+        "count": 3,
+        "bytes": 22399,
+        "estTokens": 5601
+      },
+      "docs": {
+        "count": 1,
+        "bytes": 5612,
+        "estTokens": 1403
+      },
+      "css": {
+        "count": 1,
+        "bytes": 442,
+        "estTokens": 111
+      },
+      "state": {
+        "count": 1,
+        "bytes": 74,
+        "estTokens": 19
+      }
+    },
+    "top25Largest": [
+      {
+        "file": "assets/venice_sunset_1k.hdr",
+        "bytes": 1397783,
+        "estTokens": 349446,
+        "lines": 0,
+        "ext": ".hdr",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCraftIntegrationContent.js",
+        "bytes": 65229,
+        "estTokens": 16307,
+        "lines": 930,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/ecosystem.html",
+        "bytes": 49506,
+        "estTokens": 12377,
+        "lines": 691,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanMetaContent.js",
+        "bytes": 42261,
+        "estTokens": 10565,
+        "lines": 508,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadITwinParityContent.js",
+        "bytes": 42064,
+        "estTokens": 10516,
+        "lines": 583,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/cadcraft.html",
+        "bytes": 40355,
+        "estTokens": 10089,
+        "lines": 474,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadStudioDemoComponent.js",
+        "bytes": 40302,
+        "estTokens": 10076,
+        "lines": 991,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/itwin.html",
+        "bytes": 37214,
+        "estTokens": 9304,
+        "lines": 408,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/meta.html",
+        "bytes": 36943,
+        "estTokens": 9236,
+        "lines": 337,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "cadplan.html",
+        "bytes": 33397,
+        "estTokens": 8349,
+        "lines": 774,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPromptBundlerDialog.js",
+        "bytes": 30768,
+        "estTokens": 7692,
+        "lines": 561,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/SvgSmartLineLab.js",
+        "bytes": 22083,
+        "estTokens": 5521,
+        "lines": 598,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadIsolatedCompass3DComponent.js",
+        "bytes": 21773,
+        "estTokens": 5443,
+        "lines": 472,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "CadPlan.js",
+        "bytes": 21147,
+        "estTokens": 5287,
+        "lines": 470,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadSmartKeyinLab.js",
+        "bytes": 20524,
+        "estTokens": 5131,
+        "lines": 517,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/accucad.html",
+        "bytes": 18812,
+        "estTokens": 4703,
+        "lines": 203,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/CadPlan.js",
+        "bytes": 18599,
+        "estTokens": 4650,
+        "lines": 626,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/Cad2Dto3DRoundTripGraphic.js",
+        "bytes": 18059,
+        "estTokens": 4515,
+        "lines": 444,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadNearestIntersectionLab.js",
+        "bytes": 17867,
+        "estTokens": 4467,
+        "lines": 423,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTouchP2PGraphicComponent.js",
+        "bytes": 17325,
+        "estTokens": 4331,
+        "lines": 435,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadArchitectureDecisionsContent.js",
+        "bytes": 16689,
+        "estTokens": 4172,
+        "lines": 225,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawNumberStreamLab.js",
+        "bytes": 16630,
+        "estTokens": 4158,
+        "lines": 432,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadVisionInterviewContent.js",
+        "bytes": 16568,
+        "estTokens": 4142,
+        "lines": 223,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuCadAuditContent.js",
+        "bytes": 15823,
+        "estTokens": 3956,
+        "lines": 202,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CompassAnatomyComponent.js",
+        "bytes": 15623,
+        "estTokens": 3906,
+        "lines": 391,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      }
+    ],
+    "lunoMainCount": 65,
+    "lunoVisibilitySets": {
+      "lean-architecture": [
+        "CadPlan/luno.json",
+        "CadPlan/CadPlan.js",
+        "CadPlan/js/CadPlanMetaContent.js",
+        "CadPlan/js/CadArchitectureDecisionsContent.js",
+        "CadPlan/js/CadITwinParityContent.js",
+        "CadPlan/js/CadLegoArchitectureContent.js"
+      ],
+      "3d-embeds": [
+        "CadPlan/luno.json",
+        "CadPlan/js/CadBasic3dEmbedComponent.js",
+        "CadPlan/js/CadSurfaceLatchLegoWidget.js",
+        "CadPlan/js/CadTouchLegoWidget.js",
+        "CadPlan/js/CadCustomCommandLegoWidget.js",
+        "CadPlan/js/CadStudioDemoComponent.js",
+        "CadPlan/js/CadIsolatedCompass3DComponent.js",
+        "CadPlan/js/CadModelStudioComponent.js",
+        "CadPlan/js/TentativeSnappingLab.js",
+        "CadPlan/js/Cad3DSmartLineLab.js"
+      ],
+      "cadcraft-bridge": [
+        "CadPlan/luno.json",
+        "CadPlan/js/CadCraftIntegrationContent.js",
+        "CadPlan/js/CadITwinParityContent.js",
+        "CadPlan/js/CadArchitectureDecisionsContent.js"
+      ]
+    },
+    "allFiles": [
+      {
+        "file": "assets/venice_sunset_1k.hdr",
+        "bytes": 1397783,
+        "estTokens": 349446,
+        "lines": 0,
+        "ext": ".hdr",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCraftIntegrationContent.js",
+        "bytes": 65229,
+        "estTokens": 16307,
+        "lines": 930,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/ecosystem.html",
+        "bytes": 49506,
+        "estTokens": 12377,
+        "lines": 691,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanMetaContent.js",
+        "bytes": 42261,
+        "estTokens": 10565,
+        "lines": 508,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadITwinParityContent.js",
+        "bytes": 42064,
+        "estTokens": 10516,
+        "lines": 583,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/cadcraft.html",
+        "bytes": 40355,
+        "estTokens": 10089,
+        "lines": 474,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadStudioDemoComponent.js",
+        "bytes": 40302,
+        "estTokens": 10076,
+        "lines": 991,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/itwin.html",
+        "bytes": 37214,
+        "estTokens": 9304,
+        "lines": 408,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/meta.html",
+        "bytes": 36943,
+        "estTokens": 9236,
+        "lines": 337,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "cadplan.html",
+        "bytes": 33397,
+        "estTokens": 8349,
+        "lines": 774,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPromptBundlerDialog.js",
+        "bytes": 30768,
+        "estTokens": 7692,
+        "lines": 561,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/SvgSmartLineLab.js",
+        "bytes": 22083,
+        "estTokens": 5521,
+        "lines": 598,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadIsolatedCompass3DComponent.js",
+        "bytes": 21773,
+        "estTokens": 5443,
+        "lines": 472,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "CadPlan.js",
+        "bytes": 21147,
+        "estTokens": 5287,
+        "lines": 470,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadSmartKeyinLab.js",
+        "bytes": 20524,
+        "estTokens": 5131,
+        "lines": 517,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/accucad.html",
+        "bytes": 18812,
+        "estTokens": 4703,
+        "lines": 203,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/CadPlan.js",
+        "bytes": 18599,
+        "estTokens": 4650,
+        "lines": 626,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/Cad2Dto3DRoundTripGraphic.js",
+        "bytes": 18059,
+        "estTokens": 4515,
+        "lines": 444,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadNearestIntersectionLab.js",
+        "bytes": 17867,
+        "estTokens": 4467,
+        "lines": 423,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTouchP2PGraphicComponent.js",
+        "bytes": 17325,
+        "estTokens": 4331,
+        "lines": 435,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadArchitectureDecisionsContent.js",
+        "bytes": 16689,
+        "estTokens": 4172,
+        "lines": 225,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawNumberStreamLab.js",
+        "bytes": 16630,
+        "estTokens": 4158,
+        "lines": 432,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadVisionInterviewContent.js",
+        "bytes": 16568,
+        "estTokens": 4142,
+        "lines": 223,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuCadAuditContent.js",
+        "bytes": 15823,
+        "estTokens": 3956,
+        "lines": 202,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CompassAnatomyComponent.js",
+        "bytes": 15623,
+        "estTokens": 3906,
+        "lines": 391,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/interview.html",
+        "bytes": 15305,
+        "estTokens": 3826,
+        "lines": 149,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/TentativeSnappingLab.js",
+        "bytes": 14726,
+        "estTokens": 3682,
+        "lines": 368,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTangentArcSwingLab.js",
+        "bytes": 14063,
+        "estTokens": 3516,
+        "lines": 346,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/KeyCommandInteractiveLab.js",
+        "bytes": 13936,
+        "estTokens": 3484,
+        "lines": 343,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CompassSkinAddons.js",
+        "bytes": 13517,
+        "estTokens": 3379,
+        "lines": 391,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCoordinateConverterLab.js",
+        "bytes": 13201,
+        "estTokens": 3300,
+        "lines": 347,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CurveDrawerLabComponent.js",
+        "bytes": 13090,
+        "estTokens": 3273,
+        "lines": 344,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadEcosystemGraphicComponent.js",
+        "bytes": 12506,
+        "estTokens": 3127,
+        "lines": 276,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadAgentTelemetryLab.js",
+        "bytes": 12129,
+        "estTokens": 3032,
+        "lines": 278,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawDemoComponent.js",
+        "bytes": 11976,
+        "estTokens": 2994,
+        "lines": 316,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadSurfaceNormalLab.js",
+        "bytes": 11867,
+        "estTokens": 2967,
+        "lines": 307,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadChoreographyEngine.js",
+        "bytes": 11823,
+        "estTokens": 2956,
+        "lines": 284,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadMasterShowcaseComponent.js",
+        "bytes": 11742,
+        "estTokens": 2936,
+        "lines": 211,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCodeViewerComponent.js",
+        "bytes": 11673,
+        "estTokens": 2918,
+        "lines": 306,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadModelStudioComponent.js",
+        "bytes": 10536,
+        "estTokens": 2634,
+        "lines": 265,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawPhilosophyContent.js",
+        "bytes": 10487,
+        "estTokens": 2622,
+        "lines": 150,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/architecture.html",
+        "bytes": 10062,
+        "estTokens": 2516,
+        "lines": 106,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPluginHookSpecGraphic.js",
+        "bytes": 9972,
+        "estTokens": 2493,
+        "lines": 164,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadAudienceMigrationGraphic.js",
+        "bytes": 9950,
+        "estTokens": 2488,
+        "lines": 130,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "basic3d.css",
+        "bytes": 9877,
+        "estTokens": 2469,
+        "lines": 363,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/SquircleArc.js",
+        "bytes": 9509,
+        "estTokens": 2377,
+        "lines": 298,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadGeneticMutationLab.js",
+        "bytes": 9490,
+        "estTokens": 2373,
+        "lines": 212,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadAnimatedSvgCompassLab.js",
+        "bytes": 9450,
+        "estTokens": 2363,
+        "lines": 208,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadOriginsContent.js",
+        "bytes": 9184,
+        "estTokens": 2296,
+        "lines": 117,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadSurfaceLatchLegoWidget.js",
+        "bytes": 8864,
+        "estTokens": 2216,
+        "lines": 241,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadLunoEcosystemContent.js",
+        "bytes": 8643,
+        "estTokens": 2161,
+        "lines": 126,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CurveDemoComponent.js",
+        "bytes": 8634,
+        "estTokens": 2159,
+        "lines": 233,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/philosophy.html",
+        "bytes": 8599,
+        "estTokens": 2150,
+        "lines": 101,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawCompassSvg.js",
+        "bytes": 8459,
+        "estTokens": 2115,
+        "lines": 191,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadArchitectureGraphicComponent.js",
+        "bytes": 8413,
+        "estTokens": 2103,
+        "lines": 195,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/SquircleCompassSvg.js",
+        "bytes": 8308,
+        "estTokens": 2077,
+        "lines": 220,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanContentConverter.js",
+        "bytes": 8305,
+        "estTokens": 2076,
+        "lines": 186,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadVisionHeroGraphic.js",
+        "bytes": 8221,
+        "estTokens": 2055,
+        "lines": 141,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadVideoRegistry.js",
+        "bytes": 8000,
+        "estTokens": 2000,
+        "lines": 209,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadErgonomicFreedomGraphic.js",
+        "bytes": 7836,
+        "estTokens": 1959,
+        "lines": 118,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/origins.html",
+        "bytes": 7828,
+        "estTokens": 1957,
+        "lines": 72,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/AccuDrawAnalysisContent.js",
+        "bytes": 7774,
+        "estTokens": 1944,
+        "lines": 108,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadBasic3dEmbedComponent.js",
+        "bytes": 7749,
+        "estTokens": 1937,
+        "lines": 232,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CompassSkinDemos.js",
+        "bytes": 7665,
+        "estTokens": 1916,
+        "lines": 208,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCurveDrawerContent.js",
+        "bytes": 7415,
+        "estTokens": 1854,
+        "lines": 120,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/curvedrawer.html",
+        "bytes": 7262,
+        "estTokens": 1816,
+        "lines": 91,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanRoadmapContent.js",
+        "bytes": 7127,
+        "estTokens": 1782,
+        "lines": 115,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadOriginsGraphicComponent.js",
+        "bytes": 6989,
+        "estTokens": 1747,
+        "lines": 161,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadRuntimeMatrixGraphic.js",
+        "bytes": 6749,
+        "estTokens": 1687,
+        "lines": 154,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CurveTouchContent.js",
+        "bytes": 6737,
+        "estTokens": 1684,
+        "lines": 90,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/lego.html",
+        "bytes": 6589,
+        "estTokens": 1647,
+        "lines": 68,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadCustomCommandLegoWidget.js",
+        "bytes": 6391,
+        "estTokens": 1598,
+        "lines": 177,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadLegoArchitectureContent.js",
+        "bytes": 6283,
+        "estTokens": 1571,
+        "lines": 109,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanNotesManager.js",
+        "bytes": 5764,
+        "estTokens": 1441,
+        "lines": 172,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadInteractiveDemoContent.js",
+        "bytes": 5656,
+        "estTokens": 1414,
+        "lines": 94,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "docs/ModularLegoArchitecture.md",
+        "bytes": 5612,
+        "estTokens": 1403,
+        "lines": 87,
+        "ext": ".md",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadDynamicDimensionHudLab.js",
+        "bytes": 5609,
+        "estTokens": 1402,
+        "lines": 145,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTouchLegoWidget.js",
+        "bytes": 5549,
+        "estTokens": 1387,
+        "lines": 167,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadChoreographyDemoComponent.js",
+        "bytes": 5508,
+        "estTokens": 1377,
+        "lines": 141,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/demos.html",
+        "bytes": 5324,
+        "estTokens": 1331,
+        "lines": 61,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTouchP2PContent.js",
+        "bytes": 4997,
+        "estTokens": 1249,
+        "lines": 100,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadTouchPairingDialog.js",
+        "bytes": 4806,
+        "estTokens": 1202,
+        "lines": 136,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/KeyCommandEngineContent.js",
+        "bytes": 4784,
+        "estTokens": 1196,
+        "lines": 74,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/UpdateControlPoints.js",
+        "bytes": 4623,
+        "estTokens": 1156,
+        "lines": 150,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/touchp2p.html",
+        "bytes": 4565,
+        "estTokens": 1141,
+        "lines": 64,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "content/shortcuts.html",
+        "bytes": 4557,
+        "estTokens": 1139,
+        "lines": 47,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "runner.mjs",
+        "bytes": 4243,
+        "estTokens": 1061,
+        "lines": 0,
+        "ext": ".mjs",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadPlanVisionContent.js",
+        "bytes": 4159,
+        "estTokens": 1040,
+        "lines": 73,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "luno.json",
+        "bytes": 4117,
+        "estTokens": 1029,
+        "lines": 129,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/curve/UpdateControlPoints.js",
+        "bytes": 3912,
+        "estTokens": 978,
+        "lines": 117,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/curve/Curve.js",
+        "bytes": 3370,
+        "estTokens": 843,
+        "lines": 106,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CommunityOracle.js",
+        "bytes": 3356,
+        "estTokens": 839,
+        "lines": 100,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "ModelLoader.js",
+        "bytes": 3294,
+        "estTokens": 824,
+        "lines": 103,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/curve/CurveDraw.js",
+        "bytes": 3227,
+        "estTokens": 807,
+        "lines": 107,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/ModelLoader.js",
+        "bytes": 2326,
+        "estTokens": 582,
+        "lines": 74,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/curve/BezierVertex.js",
+        "bytes": 1637,
+        "estTokens": 409,
+        "lines": 47,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "Simple3dShapes.js",
+        "bytes": 1475,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/Simple3dShapes.js",
+        "bytes": 1474,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 1353,
+        "estTokens": 338,
+        "lines": 38,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/BezierVertex.js",
+        "bytes": 1290,
+        "estTokens": 323,
+        "lines": 44,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/CadVideoClipComponent.js",
+        "bytes": 975,
+        "estTokens": 244,
+        "lines": 26,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "css/basic3d.css",
+        "bytes": 442,
+        "estTokens": 111,
+        "lines": 27,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "config.json",
+        "bytes": 198,
+        "estTokens": 50,
+        "lines": 10,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "capabilities.json",
+        "bytes": 99,
+        "estTokens": 25,
+        "lines": 6,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "state/status.json",
+        "bytes": 74,
+        "estTokens": 19,
+        "lines": 5,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": ".nojekyll",
+        "bytes": 0,
+        "estTokens": 0,
+        "lines": 0,
+        "ext": "",
+        "isText": false,
+        "hasDataUri": false
+      }
+    ]
+  },
+  "Basic3D": {
+    "project": "Basic3D",
+    "fileCount": 16,
+    "totalBytes": 1474802,
+    "textBytes": 72776,
+    "estTextTokens": 18194,
+    "estAllTokens": 368701,
+    "byTopFolder": {
+      "assets": {
+        "count": 1,
+        "bytes": 1397783,
+        "estTokens": 349446
+      },
+      "(root)": {
+        "count": 10,
+        "bytes": 51227,
+        "estTokens": 12809
+      },
+      "src": {
+        "count": 3,
+        "bytes": 25276,
+        "estTokens": 6320
+      },
+      "css": {
+        "count": 1,
+        "bytes": 442,
+        "estTokens": 111
+      },
+      "state": {
+        "count": 1,
+        "bytes": 74,
+        "estTokens": 19
+      }
+    },
+    "top25Largest": [
+      {
+        "file": "assets/venice_sunset_1k.hdr",
+        "bytes": 1397783,
+        "estTokens": 349446,
+        "lines": 0,
+        "ext": ".hdr",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "Basic3d.js",
+        "bytes": 39709,
+        "estTokens": 9927,
+        "lines": 1087,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/Basic3d.js",
+        "bytes": 21476,
+        "estTokens": 5369,
+        "lines": 676,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "runner.mjs",
+        "bytes": 4243,
+        "estTokens": 1061,
+        "lines": 0,
+        "ext": ".mjs",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "ModelLoader.js",
+        "bytes": 3274,
+        "estTokens": 819,
+        "lines": 102,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/ModelLoader.js",
+        "bytes": 2326,
+        "estTokens": 582,
+        "lines": 74,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "Simple3dShapes.js",
+        "bytes": 1475,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/Simple3dShapes.js",
+        "bytes": 1474,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 1053,
+        "estTokens": 263,
+        "lines": 24,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "luno.json",
+        "bytes": 734,
+        "estTokens": 184,
+        "lines": 35,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "basic3d.css",
+        "bytes": 442,
+        "estTokens": 111,
+        "lines": 27,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "css/basic3d.css",
+        "bytes": 442,
+        "estTokens": 111,
+        "lines": 27,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "config.json",
+        "bytes": 198,
+        "estTokens": 50,
+        "lines": 10,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "capabilities.json",
+        "bytes": 99,
+        "estTokens": 25,
+        "lines": 6,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "state/status.json",
+        "bytes": 74,
+        "estTokens": 19,
+        "lines": 5,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": ".nojekyll",
+        "bytes": 0,
+        "estTokens": 0,
+        "lines": 0,
+        "ext": "",
+        "isText": false,
+        "hasDataUri": false
+      }
+    ],
+    "lunoMainCount": 3,
+    "lunoVisibilitySets": {
+      "basic3d-lean": [
+        "Basic3D/luno.json",
+        "Basic3D/Basic3d.js",
+        "Basic3D/ModelLoader.js",
+        "Basic3D/Simple3dShapes.js",
+        "Basic3D/basic3d.css",
+        "Basic3D/index.html"
+      ]
+    },
+    "allFiles": [
+      {
+        "file": "assets/venice_sunset_1k.hdr",
+        "bytes": 1397783,
+        "estTokens": 349446,
+        "lines": 0,
+        "ext": ".hdr",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "Basic3d.js",
+        "bytes": 39709,
+        "estTokens": 9927,
+        "lines": 1087,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/Basic3d.js",
+        "bytes": 21476,
+        "estTokens": 5369,
+        "lines": 676,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "runner.mjs",
+        "bytes": 4243,
+        "estTokens": 1061,
+        "lines": 0,
+        "ext": ".mjs",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "ModelLoader.js",
+        "bytes": 3274,
+        "estTokens": 819,
+        "lines": 102,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/ModelLoader.js",
+        "bytes": 2326,
+        "estTokens": 582,
+        "lines": 74,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "Simple3dShapes.js",
+        "bytes": 1475,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "src/Simple3dShapes.js",
+        "bytes": 1474,
+        "estTokens": 369,
+        "lines": 49,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 1053,
+        "estTokens": 263,
+        "lines": 24,
+        "ext": ".html",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "luno.json",
+        "bytes": 734,
+        "estTokens": 184,
+        "lines": 35,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "basic3d.css",
+        "bytes": 442,
+        "estTokens": 111,
+        "lines": 27,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "css/basic3d.css",
+        "bytes": 442,
+        "estTokens": 111,
+        "lines": 27,
+        "ext": ".css",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "config.json",
+        "bytes": 198,
+        "estTokens": 50,
+        "lines": 10,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "capabilities.json",
+        "bytes": 99,
+        "estTokens": 25,
+        "lines": 6,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "state/status.json",
+        "bytes": 74,
+        "estTokens": 19,
+        "lines": 5,
+        "ext": ".json",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": ".nojekyll",
+        "bytes": 0,
+        "estTokens": 0,
+        "lines": 0,
+        "ext": "",
+        "isText": false,
+        "hasDataUri": false
+      }
+    ]
+  },
+  "AardvarkPlaylist": {
+    "project": "AardvarkPlaylist",
+    "fileCount": 71,
+    "totalBytes": 5267434,
+    "textBytes": 904979,
+    "estTextTokens": 226245,
+    "estAllTokens": 1316859,
+    "byTopFolder": {
+      "assets": {
+        "count": 6,
+        "bytes": 4362455,
+        "estTokens": 1090615
+      },
+      "js": {
+        "count": 25,
+        "bytes": 457314,
+        "estTokens": 114330
+      },
+      "piano3d": {
+        "count": 9,
+        "bytes": 186801,
+        "estTokens": 46701
+      },
+      "glowtunes": {
+        "count": 19,
+        "bytes": 219990,
+        "estTokens": 55002
+      },
+      "playlists": {
+        "count": 3,
+        "bytes": 21631,
+        "estTokens": 5408
+      },
+      "css": {
+        "count": 1,
+        "bytes": 5182,
+        "estTokens": 1296
+      },
+      "(root)": {
+        "count": 8,
+        "bytes": 14061,
+        "estTokens": 3515
+      }
+    },
+    "top25Largest": [
+      {
+        "file": "assets/icons/car.png",
+        "bytes": 2118252,
+        "estTokens": 529563,
+        "lines": 0,
+        "ext": ".png",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "assets/venice_sunset_1k.hdr",
+        "bytes": 1397783,
+        "estTokens": 349446,
+        "lines": 0,
+        "ext": ".hdr",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "assets/icons/vark.png",
+        "bytes": 542247,
+        "estTokens": 135562,
+        "lines": 0,
+        "ext": ".png",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "assets/icons/vibes.png",
+        "bytes": 253309,
+        "estTokens": 63327,
+        "lines": 0,
+        "ext": ".png",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/ui/LeftPanelUI.js",
+        "bytes": 54125,
+        "estTokens": 13531,
+        "lines": 1657,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "piano3d/KeyVisuals.js",
+        "bytes": 45345,
+        "estTokens": 11336,
+        "lines": 1515,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/Playlist.js",
+        "bytes": 42596,
+        "estTokens": 10649,
+        "lines": 1401,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": true
+      },
+      {
+        "file": "js/ui/HeaderControlsUI.js",
+        "bytes": 38082,
+        "estTokens": 9521,
+        "lines": 1135,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "glowtunes/js/VideoEventQueue.js",
+        "bytes": 37450,
+        "estTokens": 9363,
+        "lines": 1211,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "glowtunes/js/visuals/ConvertPianoroll.js",
+        "bytes": 36881,
+        "estTokens": 9220,
+        "lines": 1202,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/ProjectShowcase.js",
+        "bytes": 34481,
+        "estTokens": 8620,
+        "lines": 591,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "assets/icons/chrome.png",
+        "bytes": 29954,
+        "estTokens": 7489,
+        "lines": 0,
+        "ext": ".png",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/GlowTunesKeys.js",
+        "bytes": 29735,
+        "estTokens": 7434,
+        "lines": 927,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/ui/SettingsDialogUI.js",
+        "bytes": 29591,
+        "estTokens": 7398,
+        "lines": 925,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "piano3d/Piano3DApp.js",
+        "bytes": 29327,
+        "estTokens": 7332,
+        "lines": 902,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "glowtunes/js/visuals/FlyingBars.js",
+        "bytes": 28292,
+        "estTokens": 7073,
+        "lines": 956,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "piano3d/utils/OrbitPivotControls.js",
+        "bytes": 28065,
+        "estTokens": 7016,
+        "lines": 923,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/ui/SmartArpDiagnosticsUI.js",
+        "bytes": 26167,
+        "estTokens": 6542,
+        "lines": 659,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "piano3d/KeyGeometry.js",
+        "bytes": 25990,
+        "estTokens": 6498,
+        "lines": 866,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/PlaybackController.js",
+        "bytes": 25637,
+        "estTokens": 6409,
+        "lines": 692,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "piano3d/utils/ColorPicker.js",
+        "bytes": 24716,
+        "estTokens": 6179,
+        "lines": 873,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/ui/ViewportManager.js",
+        "bytes": 22371,
+        "estTokens": 5593,
+        "lines": 715,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "assets/lunologo.png",
+        "bytes": 20910,
+        "estTokens": 5228,
+        "lines": 0,
+        "ext": ".png",
+        "isText": false,
+        "hasDataUri": false
+      },
+      {
+        "file": "glowtunes/js/GlowTunesPlayer.js",
+        "bytes": 18899,
+        "estTokens": 4725,
+        "lines": 580,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      },
+      {
+        "file": "js/MidiDiagnosticTool.js",
+        "bytes": 17541,
+        "estTokens": 4385,
+        "lines": 610,
+        "ext": ".js",
+        "isText": true,
+        "hasDataUri": false
+      }
+    ],
+    "lunoMainCount": 51,
+    "lunoVisibilitySets": null
+  },
+  "LibraryCheck": {
+    "LunoLoader.js": {
+      "exists": true,
+      "bytes": 18808,
+      "estTokens": 4702
+    },
+    "CadModules.js": {
+      "exists": true,
+      "bytes": 36429,
+      "estTokens": 9107
+    },
+    "PartialDocumentEngine.js": {
+      "exists": true,
+      "bytes": 12601,
+      "estTokens": 3150
+    },
+    "UniversalCommentsOverlay.js": {
+      "exists": true,
+      "bytes": 11314,
+      "estTokens": 2829
+    },
+    "CommunityOracle.js": {
+      "exists": true,
+      "bytes": 3333,
+      "estTokens": 833
+    },
+    "ThreeJSLoader.js": {
+      "exists": true,
+      "bytes": 20132,
+      "estTokens": 5033
+    },
+    "DocumentReader.js": {
+      "exists": true,
+      "bytes": 165601,
+      "estTokens": 41400
+    },
+    "SupabaseCommentsAdapter.js": {
+      "exists": true,
+      "bytes": 7732,
+      "estTokens": 1933
+    }
+  }
+}
